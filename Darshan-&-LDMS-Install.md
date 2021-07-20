@@ -1,4 +1,4 @@
-Darshan and LDMSD Streams Installation Instructions - V
+Darshan and LDMSD Streams Installation Instructions
 =======================================================
 This page provides a brief step-by-step instructions on how to install Darshan on V.
 
