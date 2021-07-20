@@ -148,7 +148,7 @@ ldmsd -x sock:10444 -c hello_stream1.conf -l /tmp/hello_stream.log -v DEBUG -r l
 LDMS\_STREAMS OUTPUT
 --------------------
 
-*   Below is the current ldms\_streams output from the DXT module for the mpi-io-test.sh test only.
+*   Below is the current ldms\_streams output from the DXT module for the mpi-io-test-dxt.sh test only.
 ```
 _Tue Jul 20 09:12:28 2021: INFO      : Listening on sock:10444 using \`sock\` transport and \`none\` auttion_  
 _Tue Jul 20 09:12:28 2021: INFO      : Enabling in-band config_  
