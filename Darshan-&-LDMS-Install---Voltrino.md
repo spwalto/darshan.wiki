@@ -1,4 +1,4 @@
-OVIS : Darshan and LDMSD Streams Integration - Voltrino
+Darshan and LDMSD Streams Installation Instructions - Voltrino
 =======================================================
 This page provides a brief step-by-step instructions on how to install Darshan on Voltrino.
 
