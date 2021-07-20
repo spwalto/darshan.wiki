@@ -6,7 +6,7 @@ This page contains the current installation process used to install Darshan with
 
 The following github repos for this installation process are being used: **ldms repo**: [https://github.com/baallan/ovis.git](https://github.com/baallan/ovis.git) (netlink-notifier branch) and **darshan repo**: [https://github.com/darshan-hpc/darshan.git](https://github.com/darshan-hpc/darshan.git)
 
-The current code changes made to the Darshan Code (and it's makefiles) can be found here: [https://github.com/Snell1224/darshan.git](https://github.com/Snell1224/darshan.git) (darshanConnector branch). If you wish, you can login to V and cd to _/projects/ovis/darshanConnector/..._ to view the updated changes to the Darshan code, Makefiles and Environment variable setup script.
+The current code changes made to the Darshan Code (and it's makefiles) can be found here: [https://github.com/Snell1224/darshan.git](https://github.com/Snell1224/darshan.git) (darshanConnector branch).
 
 Additional information and instructions on this page include:
 
