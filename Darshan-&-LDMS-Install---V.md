@@ -1,12 +1,12 @@
-Darshan and LDMSD Streams Installation Instructions - Voltrino
+Darshan and LDMSD Streams Installation Instructions - V
 =======================================================
-This page provides a brief step-by-step instructions on how to install Darshan on Voltrino.
+This page provides a brief step-by-step instructions on how to install Darshan on V.
 
 This page contains the current installation process used to install Darshan with LDMS's library in order to implement the ldmsd\_streams functionality to the Darshan code. With this being said, the path directories to ldms install and darshan install can be modified/changes.
 
 The following github repos for this installation process are being used: **ldms repo**: [https://github.com/baallan/ovis.git](https://github.com/baallan/ovis.git) (netlink-notifier branch) and **darshan repo**: [https://github.com/darshan-hpc/darshan.git](https://github.com/darshan-hpc/darshan.git)
 
-The current code changes made to the Darshan Code (and it's makefiles) can be found here: [https://github.com/Snell1224/darshan.git](https://github.com/Snell1224/darshan.git) (darshanConnector branch). If you wish, you can login to Voltrino and cd to _/projects/ovis/darshanConnector/..._ to view the updated changes to the Darshan code, Makefiles and Environment variable setup script.
+The current code changes made to the Darshan Code (and it's makefiles) can be found here: [https://github.com/Snell1224/darshan.git](https://github.com/Snell1224/darshan.git) (darshanConnector branch). If you wish, you can login to V and cd to _/projects/ovis/darshanConnector/..._ to view the updated changes to the Darshan code, Makefiles and Environment variable setup script.
 
 Additional information and instructions on this page include:
 
@@ -83,7 +83,7 @@ make && make install
 Running A Test
 --------------
 
-*   To run all Darshan example tests **_on Voltrino_**, you will need to first edit the following file to assign the desired partition name for the sbatch command.
+*   To run all Darshan example tests, you will need to first edit the following file to assign the desired partition name for the sbatch command.
 
 ```cd /projects/ovis/darshanConnector/darshan/darshan-test/regression
 vi cray-module-nersc/runjob.sh
