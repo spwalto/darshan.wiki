@@ -4,7 +4,7 @@ This page provides a brief step-by-step instructions on how to install Darshan o
 
 This page contains the current installation process used to install Darshan with LDMS's library in order to implement the ldmsd\_streams functionality to the Darshan code. With this being said, the path directories to ldms install and darshan install can be modified/changes.
 
-The following github repos for this installation process are being used: **ldms repo**: [https://github.com/Snell1224/ovis/tree/netlink-notifier_sw](https://github.com/Snell1224/ovis/tree/netlink-notifier_sw)and **darshan repo**: [https://github.com/darshan-hpc/darshan.git](https://github.com/darshan-hpc/darshan.git)
+The following github repos for this installation process are being used: **ldms repo**: [https://github.com/Snell1224/ovis/tree/netlink-notifier_sw](https://github.com/Snell1224/ovis/tree/netlink-notifier_sw) and **darshan repo**: [https://github.com/darshan-hpc/darshan.git](https://github.com/darshan-hpc/darshan.git)
 
 The current code changes made to the Darshan Code (and it's makefiles) can be found here: [https://github.com/Snell1224/darshan.git](https://github.com/Snell1224/darshan.git) (darshanConnector branch).
 
