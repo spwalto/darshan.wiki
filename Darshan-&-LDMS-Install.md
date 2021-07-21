@@ -17,11 +17,11 @@ Additional information and instructions on this page include:
 Setup Environment Variables
 ===========================
 
-*   Below are the ENV variables set in order to build and install Darshan. This file can be found in /projects/ovis/darshanConnector/setup-darshan.sh. Run "source" to set the env variables.
+Below are the ENV variables set in order to build and install Darshan. This file can be found in /projects/ovis/darshanConnector/setup-darshan.sh. Run "source" to set the env variables.
 
-**NOTE:** Please keep in mind the current LDMS\_install directory is a git branch version of OVIS containing the ldms\_sps library. Please make sure an OVIS version with ldms/src/ldmsd/ldms\_sps.c code is cloned and installed. Otherwise, the Darshan will throw an error when exporting the LD\_PRELOAD and LD\_LIBRARY\_PATH variables.
+**NOTE:** Please keep in mind the current LDMS\_install directory is a git branch version of OVIS containing the ldms\_sps library. This library is used for the ldmsd_streams implementation (i.e. darshanConnector branch from [https://github.com/Snell1224/darshan.git](https://github.com/Snell1224/darshan.git)). If you wish to implement the ldmsd_streams using this library then please make sure an OVIS version with ldms/src/ldmsd/ldms\_sps.c code is cloned and installed. Otherwise, the Darshan will throw an error when exporting the LD\_PRELOAD and LD\_LIBRARY\_PATH variables.
 
-*   If you wish to install darshan by itself (without LDMS) then please remove "LD_LIBRARY_PATH" and "/projects/ovis/darshanConnector/ovis-sps/LDMS\_install/lib/libldms\_sps.so"  directory in "LD\_PRELOAD".
+* If you wish to install darshan by itself (without LDMS) then please remove "LD_LIBRARY_PATH" and "/projects/ovis/darshanConnector/ovis-sps/LDMS\_install/lib/libldms\_sps.so"  directory in "LD\_PRELOAD".
 
 ```module unload PrgEnv-intel/6.0.9
 module load PrgEnv-gnu
@@ -40,12 +40,10 @@ Setup Darshan Makefiles
 -----------------------
 
 *   For darshan-runtime and darshan-util to see the ldms install directory and ldms\_sps library (helper for ldms\_streams plugin api), please include the following to BOTH darshan-runtime and darshan-util Makefile.in.
-    
 
-**NOTE:** Please keep in mind the current LDMS\_install directory is a git branch version of OVIS containing the ldms\_sps library. 
+**NOTE:** Please keep in mind the current LDMS\_install directory is a git branch version of OVIS containing the ldms\_sps library. This library is used for the ldmsd_streams implementation (i.e. darshanConnector branch from [https://github.com/Snell1224/darshan.git](https://github.com/Snell1224/darshan.git)). If you wish to implement the ldmsd_streams using this library then please make sure an OVIS version with ldms/src/ldmsd/ldms\_sps.c code is cloned and installed.
 
 *   If you wish to build and install darshan by itself (without LDMSD) then please skip this step. No changes will need to be made to the Makefiles.
-
 ```vi /projects/ovis/darshanConnector/darshan/darshan-runtime/Makefile.am
 LDFLAGS = -L/projects/ovis/darshanConnector/ovis-sps/LDMS_install/lib -Wl,-rpath=/projects/ovis/darshanConnector/ovis-sps/LDMS_install/lib
 ....
