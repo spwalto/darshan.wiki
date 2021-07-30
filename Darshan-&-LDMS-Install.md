@@ -23,7 +23,8 @@ Below are the ENV variables set in order to build and install Darshan. This file
 
 * If you wish to install darshan by itself (without LDMS) then please remove "LD_LIBRARY_PATH" and "/projects/ovis/darshanConnector/ovis-sps/LDMS\_install/lib/libldms\_sps.so"  directory in "LD\_PRELOAD".
 
-```module unload PrgEnv-intel/6.0.9
+```
+module unload PrgEnv-intel/6.0.9
 module load PrgEnv-gnu
 export LD_PRELOAD=/projects/darshan/install/lib/libdarshan.so:/projects/ovis/darshanConnector/ovis-sps/LDMS_install/lib/libldms_sps.so
 export DXT_ENABLE_IO_TRACE=1
@@ -44,7 +45,8 @@ Setup Darshan Makefiles
 **NOTE:** Please keep in mind the current LDMS\_install directory is a git branch version of OVIS containing the ldms\_sps library. This library is used for the ldmsd_streams implementation (i.e. darshanConnector branch from [https://github.com/Snell1224/darshan.git](https://github.com/Snell1224/darshan.git)). If you wish to implement the ldmsd_streams using this library then please make sure an OVIS version with ldms/src/ldmsd/ldms\_sps.c code is cloned and installed.
 
 *   If you wish to build and install darshan by itself (without LDMSD) then please skip this step. No changes will need to be made to the Makefiles.
-```vi /projects/ovis/darshanConnector/darshan/darshan-runtime/Makefile.am
+```
+vi /projects/ovis/darshanConnector/darshan/darshan-runtime/Makefile.am
 LDFLAGS = -L/projects/ovis/darshanConnector/ovis-sps/LDMS_install/lib -Wl,-rpath=/projects/ovis/darshanConnector/ovis-sps/LDMS_install/lib
 ....
 ldms_dir = /projects/ovis/darshanConnector/ovis-sps/LDMS_install
@@ -61,7 +63,8 @@ Configure & Install: Darshan-runtime 
 
 **NOTE:** This configuration is for the build and install of Darshan with LDMSD streams integration. To configure Darshan-runtime by itself (not including LDMSD) remove the "CFLAGS" "LDFLAGS" and "LIBS" variables (i.e. follow the install instructions for darshan-runtime here: [https://www.mcs.anl.gov/research/projects/darshan/docs/darshan-runtime.html](https://www.mcs.anl.gov/research/projects/darshan/docs/darshan-runtime.html))
 
-```cd darshan/darshan-runtime/
+```
+cd darshan/darshan-runtime/
 CFLAGS="-I/projects/ovis/darshanConnector/ovis-sps/LDMS_install/include" LDFLAGS="-L/projects/ovis/darshanConnector/ovis-sps/LDMS_install/lib -Wl,-rpath=/projects/ovis/darshanConnector/ovis-sps/LDMS_install/lib" LIBS="-lldms_sps" ./configure --with-log-path=/projects/darshan/logs --prefix=/projects/darshan/install --with-jobid-env=PBS_JOBID CC=cc
 make && make install
 ```
@@ -73,7 +76,8 @@ Configure & Install: Darshan-util
 
 **NOTE:** This configuration is for the build and install of Darshan with LDMSD streams integration.  To configure Darshan-util by itself (not including LDMSD) remove the "CFLAGS" "LDFLAGS" and "LIBS" variables (i.e. follow the install instructions for darshan-util here: [https://www.mcs.anl.gov/research/projects/darshan/docs/darshan-util.html](https://www.mcs.anl.gov/research/projects/darshan/docs/darshan-util.html))
 
-```cd darshan/darshan-util/ 
+```
+cd darshan/darshan-util/ 
 CFLAGS="-I/projects/ovis/darshanConnector/ovis-sps/LDMS_install/include" LDFLAGS="-L/projects/ovis/darshanConnector/ovis-sps/LDMS_install/lib -Wl,-rpath=/projects/ovis/darshanConnector/ovis-sps/LDMS_install/lib/" LIBS="-lldms_sps" ./configure --prefix=/projects/darshan/install
 make && make install
 ```
@@ -93,7 +97,8 @@ sbatch --wait -N 1 -t 10 -p <name-of-partition> $NODE_CONSTRAINTS --output $DARS
 
 *   Next, if you want to run all tests then run the following commands with in the directory: /darshan/darshan-test/regression:
 
-```cd /projects/ovis/darshanConnector/darshan/darshan-test/regression/
+```
+cd /projects/ovis/darshanConnector/darshan/darshan-test/regression/
 ./run-all.sh /projects/darshan/install /projects/darshan/test cray-module-nersc
 ```
 
@@ -101,7 +106,8 @@ The sbatch output runs will be saved to /projects/darshan/test (this can be any 
 
 **NOTE:** If you would only like to run a single test within /test-cases/ then please edit the following "\*.sh" (line 50) to _<name-of-test-from-test-case-dir.sh>_ in the "run-all.sh" file :
 
-```cd /projects/ovis/darshanConnector/darshan/darshan-test/regression
+```
+cd /projects/ovis/darshanConnector/darshan/darshan-test/regression
 vi run-all.sh
 
 \*INSIDE RUN-ALL.SH (line 50-58)\*
@@ -126,14 +132,16 @@ If you wish to build and install darshan with ldmsd\_streams and test the ldmsd\
 *   Install ldmsd and darshan by following the instructions above.
 *   cd to the ldms install path and create the following .conf file **"hello\_stream1.conf"**:
 
-```load name=hello_sampler
+```
+load name=hello_sampler
 config name=hello_sampler producer=host1 instance=host1/hello_sampler stream=darshanConnector component_id=1
 start name=hello_sampler interval=1000000 offset=0
 ```
 
 *    In the same directory, allocate a commute node and run an ldmsd daemon with the following commands:
 
-```salloc -N 1 --time=1:00:00 -p <partition-name>
+```
+salloc -N 1 --time=1:00:00 -p <partition-name>
 ldmsd -x sock:10444 -c hello_stream1.conf -l /tmp/hello_stream.log -v DEBUG -r ldmsd.pid
 ```
 
