@@ -130,19 +130,26 @@ If you wish to build and install darshan with ldmsd\_streams and test the ldmsd\
 *   Clone the repo with ldms\_sps library and current edits to the Darshan code: [https://github.com/baallan/ovis.git](https://github.com/baallan/ovis.git) (netlink-notifier branch) & [https://github.com/Snell1224/darshan.git](https://github.com/Snell1224/darshan.git) (darshanConnector branch).
 *   Checkout to the correct branch →  LDMSD: **_git checkout netlink-notifier_** Darshan: **_git checkout darshanConnector_** 
 *   Install ldmsd and darshan by following the instructions above.
-*   cd to the ldms install path and create the following .conf file **"hello\_stream1.conf"**:
+*   cd to the ldms install path and create the following .conf file **"hello\_stream\_store.conf"**:
 
 ```
 load name=hello_sampler
 config name=hello_sampler producer=host1 instance=host1/hello_sampler stream=darshanConnector component_id=1
 start name=hello_sampler interval=1000000 offset=0
+load name=hello_sampler
+config name=hello_sampler producer=host1 instance=host1/hello_sampler stream=darshanConnector component_id=1
+start name=hello_sampler interval=1000000 offset=0
+
+#store data to csv under ./streams/store (this directory must already exist).
+load name=l2_stream_csv_store
+config name=l2_stream_csv_store path=./streams/store container=csv stream=darshanConnector
 ```
 
 *    In the same directory, allocate a commute node and run an ldmsd daemon with the following commands:
 
 ```
 salloc -N 1 --time=1:00:00 -p <partition-name>
-ldmsd -x sock:10444 -c hello_stream1.conf -l /tmp/hello_stream.log -v DEBUG -r ldmsd.pid
+ldmsd -x sock:10444 -c hello_stream_store.conf -l /tmp/hello_stream.log -v DEBUG -r ldmsd.pid
 ```
 
 **NOTE:** To check that the ldmsd daemon is running please run "**ps auwx | grep ldmsd | grep -v grep**" or "**cat /tmp/hello\_stream.log**"
@@ -156,12 +163,14 @@ LDMS\_STREAMS OUTPUT
 
 *   Below is the current ldms\_streams output from the DXT module for the mpi-io-test-dxt.sh test only.
 ```
-Wed Jul 21 12:16:29 2021: CRITICAL  : stream_type: JSON, msg: "{"schema":"dxt_data","module_name":"X_MPIIO","record_id":6222542600266098259,"write_count":1,"rank":3,"hostname":"nid00012","writes_segment":{"offset":50331648,"length":16777216,"start_time":"0.023833s","end_time":"1.675114s"}}", msg_len: 228, entity: 0x2aaabc2061b0
-Wed Jul 21 12:16:29 2021: CRITICAL  : stream_type: JSON, msg: "{"schema":"dxt_data","module_name":"X_MPIIO","record_id":6222542600266098259,"write_count":1,"rank":0,"hostname":"nid00012","writes_segment":{"offset":0,"length":16777216,"start_time":"0.023819s","end_time":"1.675104s"}}", msg_len: 221, entity: 0x2aaab8205ee0
-Wed Jul 21 12:16:29 2021: CRITICAL  : stream_type: JSON, msg: "{"schema":"dxt_data","module_name":"X_MPIIO","record_id":6222542600266098259,"write_count":1,"rank":1,"hostname":"nid00012","writes_segment":{"offset":16777216,"length":16777216,"start_time":"0.023828s","end_time":"1.675110s"}}", msg_len: 228, entity: 0x2aaab4206170
-Wed Jul 21 12:16:30 2021: CRITICAL  : stream_type: JSON, msg: "{"schema":"dxt_data","module_name":"X_MPIIO","record_id":6222542600266098259,"write_count":1,"rank":2,"hostname":"nid00012","writes_segment":{"offset":33554432,"length":16777216,"start_time":"0.023829s","end_time":"2.675101s"}}", msg_len: 228, entity: 0x2aaac0205940
-Wed Jul 21 12:16:32 2021: CRITICAL  : stream_type: JSON, msg: "{"schema":"dxt_data","module_name":"X_MPIIO","record_id":6222542600266098259,"read_count":1,"rank":0,"hostname":"nid00012","reads_segment":{"offset":0,"length":16777216,"start_time":"2.686065s","end_time":"4.675054s"}}", msg_len: 219, entity: 0x2aaac0206d30
-Wed Jul 21 12:16:32 2021: CRITICAL  : stream_type: JSON, msg: "{"schema":"dxt_data","module_name":"X_MPIIO","record_id":6222542600266098259,"read_count":1,"rank":2,"hostname":"nid00012","reads_segment":{"offset":33554432,"length":16777216,"start_time":"2.686074s","end_time":"4.675064s"}}", msg_len: 226, entity: 0x2aaabc207910
-Wed Jul 21 12:16:32 2021: CRITICAL  : stream_type: JSON, msg: "{"schema":"dxt_data","module_name":"X_MPIIO","record_id":6222542600266098259,"read_count":1,"rank":3,"hostname":"nid00012","reads_segment":{"offset":50331648,"length":16777216,"start_time":"2.686078s","end_time":"4.675067s"}}", msg_len: 226, entity: 0x2aaab8207640
-Wed Jul 21 12:16:32 2021: CRITICAL  : stream_type: JSON, msg: "{"schema":"dxt_data","module_name":"X_MPIIO","record_id":6222542600266098259,"read_count":1,"rank":1,"hostname":"nid00012","reads_segment":{"offset":16777216,"length":16777216,"start_time":"2.686073s","end_time":"4.675063s"}}", msg_len: 226, entity: 0x2aaab42078d0
+> cat streams/store/csv/darshanConnector.1627940179
+#rank,file_name,record_id,hostname,count,operation,module_name,segment:offset,segment:start_time,segment:length,segment:end_time,store_recv_time
+0,"/projects/darshan/test/mpi-io-test.tmp.dat",6222542600266098259,"nid00052",1,"writes_segment_0","X_MPIIO",0,"0.017051s",16777216,"1.837417s",1627940190.051536
+2,"/projects/darshan/test/mpi-io-test.tmp.dat",6222542600266098259,"nid00052",1,"writes_segment_0","X_MPIIO",33554432,"0.017051s",16777216,"1.837416s",1627940190.056693
+1,"/projects/darshan/test/mpi-io-test.tmp.dat",6222542600266098259,"nid00052",1,"writes_segment_0","X_MPIIO",16777216,"0.017051s",16777216,"1.837416s",1627940190.057080
+3,"/projects/darshan/test/mpi-io-test.tmp.dat",6222542600266098259,"nid00052",1,"writes_segment_0","X_MPIIO",50331648,"0.017051s",16777216,"1.837416s",1627940190.057399
+2,"/projects/darshan/test/mpi-io-test.tmp.dat",6222542600266098259,"nid00052",1,"reads_segment_0","X_MPIIO",33554432,"1.845426s",16777216,"3.837398s",1627940192.034541
+1,"/projects/darshan/test/mpi-io-test.tmp.dat",6222542600266098259,"nid00052",1,"reads_segment_0","X_MPIIO",16777216,"1.845426s",16777216,"3.837397s",1627940192.034944
+0,"/projects/darshan/test/mpi-io-test.tmp.dat",6222542600266098259,"nid00052",1,"reads_segment_0","X_MPIIO",0,"1.845426s",16777216,"3.837398s",1627940192.035292
+3,"/projects/darshan/test/mpi-io-test.tmp.dat",6222542600266098259,"nid00052",1,"reads_segment_0","X_MPIIO",50331648,"1.845426s",16777216,"3.837398s",1627940192.035655
 ```
