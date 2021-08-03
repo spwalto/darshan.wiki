@@ -136,9 +136,6 @@ If you wish to build and install darshan with ldmsd\_streams and test the ldmsd\
 load name=hello_sampler
 config name=hello_sampler producer=host1 instance=host1/hello_sampler stream=darshanConnector component_id=1
 start name=hello_sampler interval=1000000 offset=0
-load name=hello_sampler
-config name=hello_sampler producer=host1 instance=host1/hello_sampler stream=darshanConnector component_id=1
-start name=hello_sampler interval=1000000 offset=0
 
 #store data to csv under ./streams/store (this directory must already exist).
 load name=l2_stream_csv_store
@@ -149,19 +146,30 @@ config name=l2_stream_csv_store path=./streams/store container=csv stream=darsha
 
 ```
 salloc -N 1 --time=1:00:00 -p <partition-name>
-ldmsd -x sock:10444 -c hello_stream_store.conf -l /tmp/hello_stream.log -v DEBUG -r ldmsd.pid
+ldmsd -x sock:10444 -c hello_stream_store.conf -l /tmp/hello_stream_store.log -v DEBUG -r ldmsd.pid
 ```
 
-**NOTE:** To check that the ldmsd daemon is running please run "**ps auwx | grep ldmsd | grep -v grep**" or "**cat /tmp/hello\_stream.log**"
+**NOTE:** To check that the ldmsd daemon is running please run ```ps auwx | grep ldmsd | grep -v grep``` or ```cat /tmp/hello_stream_store.log```
 
 *    Open another terminal window and make sure the ENV variables are set up to the correct <port-number> and <host-name> of the current ldmsd daemon running (e.g. in this case it is port 10444 and the hostname is <username>@hostname).
     *   cd to the installed darshan code from the darshanConnector branch and follow the instructions from **"Running A Test".**
-*   Once the tests have been executed, run "**cat /tmp/hello\_stream.log**" in the terminal window where the ldmsd daemon is running. You should see a similar output to the "LDMS\_STREAMS OUTPUT" section.
+*   Once the tests have been executed, run ```cat /tmp/hello_stream_store.log``` in the terminal window where the ldmsd daemon is running. You should see a similar output to the one below.
+```
+Tue Aug 03 10:41:23 2021: CRITICAL  : stream_type: JSON, msg: "{ "module_name":"X_MPIIO","record_id":6222542600266098259,"file_name":"/projects/darshan/test/mpi-io-test.tmp.dat","operation":"write","count":1,"rank":0,"hostname":"nid00052","operation":"writes_segment_0","segment":[{"offset":0,"length":16777216,"start_time":"0.018068s","end_time":"1.745554s"}]}", msg_len: 299, entity: 0x2aaab8002f40
+Tue Aug 03 10:41:23 2021: CRITICAL  : stream_type: JSON, msg: "{ "module_name":"X_MPIIO","record_id":6222542600266098259,"file_name":"/projects/darshan/test/mpi-io-test.tmp.dat","operation":"write","count":1,"rank":1,"hostname":"nid00052","operation":"writes_segment_0","segment":[{"offset":16777216,"length":16777216,"start_time":"0.018067s","end_time":"1.745551s"}]}", msg_len: 306, entity: 0x2aaab4002f40
+Tue Aug 03 10:41:24 2021: CRITICAL  : stream_type: JSON, msg: "{ "module_name":"X_MPIIO","record_id":6222542600266098259,"file_name":"/projects/darshan/test/mpi-io-test.tmp.dat","operation":"write","count":1,"rank":2,"hostname":"nid00052","operation":"writes_segment_0","segment":[{"offset":33554432,"length":16777216,"start_time":"0.018068s","end_time":"2.745490s"}]}", msg_len: 306, entity: 0x2aaabc3032c0
+Tue Aug 03 10:41:24 2021: CRITICAL  : stream_type: JSON, msg: "{ "module_name":"X_MPIIO","record_id":6222542600266098259,"file_name":"/projects/darshan/test/mpi-io-test.tmp.dat","operation":"write","count":1,"rank":3,"hostname":"nid00052","operation":"writes_segment_0","segment":[{"offset":50331648,"length":16777216,"start_time":"0.018068s","end_time":"2.745489s"}]}", msg_len: 306, entity: 0x2aaac03032c0
+Tue Aug 03 10:41:26 2021: CRITICAL  : stream_type: JSON, msg: "{ "module_name":"X_MPIIO","record_id":6222542600266098259,"file_name":"/projects/darshan/test/mpi-io-test.tmp.dat","operation":"read","count":1,"rank":1,"hostname":"nid00052","operation":"reads_segment_0","segment":[{"offset":16777216,"length":16777216,"start_time":"2.752799s","end_time":"4.745500s"}]}", msg_len: 304, entity: 0x2aaab4003f80
+Tue Aug 03 10:41:26 2021: CRITICAL  : stream_type: JSON, msg: "{ "module_name":"X_MPIIO","record_id":6222542600266098259,"file_name":"/projects/darshan/test/mpi-io-test.tmp.dat","operation":"read","count":1,"rank":0,"hostname":"nid00052","operation":"reads_segment_0","segment":[{"offset":0,"length":16777216,"start_time":"2.752800s","end_time":"4.745538s"}]}", msg_len: 297, entity: 0x2aaac0203990
+Tue Aug 03 10:41:26 2021: CRITICAL  : stream_type: JSON, msg: "{ "module_name":"X_MPIIO","record_id":6222542600266098259,"file_name":"/projects/darshan/test/mpi-io-test.tmp.dat","operation":"read","count":1,"rank":2,"hostname":"nid00052","operation":"reads_segment_0","segment":[{"offset":33554432,"length":16777216,"start_time":"2.752800s","end_time":"4.745537s"}]}", msg_len: 304, entity: 0x2aaab8003f80
+Tue Aug 03 10:41:26 2021: CRITICAL  : stream_type: JSON, msg: "{ "module_name":"X_MPIIO","record_id":6222542600266098259,"file_name":"/projects/darshan/test/mpi-io-test.tmp.dat","operation":"read","count":1,"rank":3,"hostname":"nid00052","operation":"reads_segment_0","segment":[{"offset":50331648,"length":16777216,"start_time":"2.752800s","end_time":"4.745537s"}]}", msg_len: 304, entity: 0x2aaabc203990
+```
 
-LDMS\_STREAMS OUTPUT
+LDMS\_STREAMS\_STORE OUTPUT
 --------------------
 
-*   Below is the current ldms\_streams output from the DXT module for the mpi-io-test-dxt.sh test only.
+* To view the data stored in the generated CSV file from the streams store plugin, kill the ldmsd daemon first by running: ```killall ldmsd```
+* Then ```cat``` the file in which the CSV file is located. Below is the stored DXT module data from LDMS's l2\_streams\_store plugin for the mpi-io-test-dxt.sh test case.  
 ```
 > cat streams/store/csv/darshanConnector.1627940179
 #rank,file_name,record_id,hostname,count,operation,module_name,segment:offset,segment:start_time,segment:length,segment:end_time,store_recv_time
