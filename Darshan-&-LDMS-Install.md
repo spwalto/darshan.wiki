@@ -4,9 +4,19 @@ This page provides a brief step-by-step instructions on how to install Darshan o
 
 This page contains the current installation process used to install Darshan with LDMS's library in order to implement the ldmsd\_streams functionality to the Darshan code. With this being said, the path directories to ldms install and darshan install can be modified/changes.
 
-The following github repos for this installation process are being used: **ldms repo**: [https://github.com/Snell1224/ovis/tree/netlink-notifier_sw](https://github.com/Snell1224/ovis/tree/netlink-notifier_sw) and **darshan repo**: [https://github.com/darshan-hpc/darshan.git](https://github.com/darshan-hpc/darshan.git)
+The following github repos for this installation process are being used: [OVIS-LDMS Github Repo (OVIS-4 branch)](https://github.com/ovis-hpc/ovis.git) and [Darshan Repo (main branch)](https://github.com/darshan-hpc/darshan.git)
 
-The current code changes made to the Darshan Code (and it's makefiles) can be found here: [https://github.com/Snell1224/darshan.git](https://github.com/Snell1224/darshan.git) (darshanConnector branch).
+The current code changes made to the Darshan Code (and it's makefiles) can be found under the [darshanConnector_1c1a31c branch](https://github.com/Snell1224/darshan/tree/darshanConnector_1c1a31c) where **1c1a32c** is the commit_id of the Darshan repo when these changes were implemented.
+
+All code modifications were done within the following files:
+*   darshan-dxt.c
+*   darshan-dxt.h
+*   darshan-mpiio.c
+*   darshan-posix.c
+*   darshan-runtime/lib/Makefile.am
+*   darshan/configure.ac
+
+An additional "check\_ldms.m4" file located in maint/configs/ was created to build the Darshan program against the LDMS library and check for libraries required to implement the ldms "ldmsd_streams" plugin. This check is done when adding the arguement ```--with-dxt-ldms=<path-to-LDMS-install>``` at the end of ```./configure``` (please see Configure & Install).
 
 Additional information and instructions on this page include:
 
@@ -17,9 +27,9 @@ Additional information and instructions on this page include:
 Setup Environment Variables
 ===========================
 
-Below are the ENV variables set in order to build and install Darshan. This file can be found in /projects/ovis/darshanConnector/setup-darshan.sh. Run "source" to set the env variables.
+Below are the ENV variables set in order to build and install Darshan. This file can be found in /projects/ovis/darshanConnector/setup-darshan.sh. Run "source" to set the Darshan and LDMS env variables.
 
-**NOTE:** Please keep in mind the current LDMS\_install directory is a git branch version of OVIS containing the ldms\_sps library. This library is used for the ldmsd_streams implementation (i.e. darshanConnector branch from [https://github.com/Snell1224/darshan.git](https://github.com/Snell1224/darshan.git)). If you wish to implement the ldmsd_streams using this library then please make sure an OVIS version with ldms/src/ldmsd/ldms\_sps.c code is cloned and installed. Otherwise, the Darshan will throw an error when exporting the LD\_PRELOAD and LD\_LIBRARY\_PATH variables.
+**NOTE:** Please keep in mind the current LDMS\_install directory is a git branch version of OVIS-4 and is currently implemented to gather DXT module data.
 
 * If you wish to install darshan by itself (without LDMS) then please remove "LD_LIBRARY_PATH".
 ```
@@ -27,57 +37,97 @@ module unload PrgEnv-intel/6.0.9
 module load PrgEnv-gnu
 export LD_PRELOAD=/projects/darshan/install/lib/libdarshan.so
 export DXT_ENABLE_IO_TRACE=1
+#set LDMS switch to 1 (true) to execute LDMS streams
+export DXT_ENABLE_LDMS=1
 export LD_LIBRARY_PATH=/projects/ovis/darshanConnector/ovis-sps/LDMS_install/lib/
 #set env variables for ldms_streams daemon testing
-export DARSHAN_LDMS_STREAM="stream=darshanConnector"
+export DARSHAN_LDMS_STREAM=darshanConnector
 export DARSHAN_LDMS_XPRT=sock
 export DARSHAN_LDMS_HOST=<hostname>
 export DARSHAN_LDMS_PORT=<port-number>
 export DARSHAN_LDMS_AUTH=none
 ```
-
-Setup Darshan Makefiles
------------------------
-
-*   For darshan-runtime and darshan-util to see the ldms install directory and ldms\_sps library (helper for ldms\_streams plugin api), please include the following to BOTH darshan-runtime and darshan-util Makefile.in.
-
-**NOTE:** Please keep in mind the current LDMS\_install directory is a git branch version of OVIS containing the ldms\_sps library. This library is used for the ldmsd_streams implementation (i.e. darshanConnector branch from [https://github.com/Snell1224/darshan.git](https://github.com/Snell1224/darshan.git)). If you wish to implement the ldmsd_streams using this library then please make sure an OVIS version with ldms/src/ldmsd/ldms\_sps.c code is cloned and installed.
-
-*   If you wish to build and install darshan by itself (without LDMSD) then please skip this step. No changes will need to be made to the Makefiles.
-```
-vi /projects/ovis/darshanConnector/darshan/darshan-runtime/Makefile.am
-LDFLAGS = -L/projects/ovis/darshanConnector/ovis-sps/LDMS_install/lib -Wl,-rpath=/projects/ovis/darshanConnector/ovis-sps/LDMS_install/lib
-....
-ldms_dir = /projects/ovis/darshanConnector/ovis-sps/LDMS_install
-LDFLAGS += -L$(ldms_dir)/lib -Wl,-rpath=$(ldms_dir)/lib
-
-CFLAGS = -I$(ldms_dir)/include
-LIBS = -lldms_sps
-```
-
-Configure & Install: Darshan-runtime 
+Setup LDMS Switch for DXT Darshan
 -------------------------------------
 
-*   Below are the commands to configure and build darshan-runtime. This is for tracking MPI applications and creating the log files. 
+Modify Darshan Makefiles
+-----------------------
 
-**NOTE:** This configuration is for the build and install of Darshan with LDMSD streams integration. To configure Darshan-runtime by itself (not including LDMSD) remove the "CFLAGS" "LDFLAGS" and "LIBS" variables (i.e. follow the install instructions for darshan-runtime here: [https://www.mcs.anl.gov/research/projects/darshan/docs/darshan-runtime.html](https://www.mcs.anl.gov/research/projects/darshan/docs/darshan-runtime.html))
+*   Only the darshan-runtime/lib/Makefile.am will need to be modified to include LDMS's library. Please include the following to the darshan-runtime/lib/Makefile.am file.
+
+**NOTE:** Please keep in mind the current LDMS\_install directory is a git branch version of OVIS-4 and is currently implemented to gather DXT module data.
+
+*   If you wish to build and install darshan by itself (without LDMSD) then please skip this step. No changes will need to be made to the Makefile.am.
+```
+...
+#line 97
+if HAVE_DXT_LDMS
+libdarshan_la_LIBADD += -lldmsd_stream -lldms -lovis_json -lcoll -lldms_sps
+libdarshan_la_CPPFLAGS += -I$(LDMS_HOME)/include
+libdarshan_la_LDFLAGS = -L$(LDMS_HOME)/lib -Wl,-rpath=$(LDMS_HOME)/lib
+endif
+#line 103
+....
+```
+
+Create an .m4 file
+-------------------------------------
+*   In order to implement the "switch" for enabling or disabling LDMS when building Darshan, you will need to make sure the "configure.ac" script located in darshan-runtime/ contains the necessary code to find the existing LDMS install path and link against it's library. This can be done by creating the following "check_ldms.m4" file within maint/config/ and then calling this function within "configure.ac".
+
+**check_ldms.m4**
+```
+AC_DEFUN([CHECK_LDMS],
+[
+
+AC_ARG_WITH(dxt-ldms,
+[  --with-dxt-ldms=DIR root directory path of ldms installation [defaults to
+                    /usr/local or /usr if not found in /usr/local]
+  --with-dxt-ldms to disable ldms usage completely],
+[if test "$withval" != no ; then
+  if test -d "$withval"
+  then
+    LDMS_HOME="$withval"
+    LDFLAGS="$LDFLAGS -L${LDMS_HOME}/lib -Wl,-rpath=${LDMS_HOME}/lib"
+    CPPFLAGS="$CPPFLAGS -I${LDMS_HOME}/include"
+    __DARSHAN_LDMS_LINK_FLAGS="-L${LDMS_HOME}/lib"
+    __DARSHAN_LDMS_INCLUDE_FLAGS="-I${LDMS_HOME}/include"
+  else
+    AC_MSG_WARN([Sorry, $withval does not exist, checking usual places])
+  fi
+else
+  AC_MSG_ERROR(ldms installation path is required)
+fi])
+
+AC_CHECK_HEADERS([ldms/ldms.h ldms/ldmsd_stream.h ovis_json/ovis_json.h ldms/ldms_sps.h ovis_util/util.h],
+        [ldms_found_stream_headers=yes; break;],
+        [AC_MSG_ERROR(One or more LDMS headers not found)])
+
+AS_IF([test "x$ldms_found_stream_headers" = "xyes"],
+        [AC_DEFINE([HAVE_DXT_LDMS],[1], [Define if standard LDMS library headers exist]) AM_CONDITIONAL([HAVE_DXT_LDMS],[test "x$ldms_found_stream_headers" = "xyes"])],
+        [AC_MSG_ERROR([Unable to find the standard LDMS headers for DXT])])
+])
+```
+
+**configure.ac**
+```
+....
+#line 87
+CHECK_LDMS
+#line 89
+....
+```
+*   As you can see the function to check for the LDMS install path and library is defined and written in the "check_ldms.m4" file while the "configure.ac" file in darshan-runtime calls this function with "CHECK_LDMS". 
+
+Configure & Install 
+-------------------------------------
+
+*   Below are the commands to configure and build all of Darshan (both darshan-runtime and darshan-util). Once the .m4 file has been created and the Makefile.am has been modified, then please run the following commands:
+
+**NOTE:** Please keep in mind the current LDMS\_install directory is a git branch version of OVIS-4 and is currently implemented to gather DXT module data.
 
 ```
-cd darshan/darshan-runtime/
-CFLAGS="-I/projects/ovis/darshanConnector/ovis-sps/LDMS_install/include" LDFLAGS="-L/projects/ovis/darshanConnector/ovis-sps/LDMS_install/lib -Wl,-rpath=/projects/ovis/darshanConnector/ovis-sps/LDMS_install/lib" LIBS="-lldms_sps" ./configure --with-log-path=/projects/darshan/logs --prefix=/projects/darshan/install --with-jobid-env=PBS_JOBID CC=cc
-make && make install
-```
-
-Configure & Install: Darshan-util
----------------------------------
-
-*   Below are the commands to configure and build darshan-runtime. This is for analyzing the log files.
-
-**NOTE:** This configuration is for the build and install of Darshan with LDMSD streams integration.  To configure Darshan-util by itself (not including LDMSD) remove the "CFLAGS" "LDFLAGS" and "LIBS" variables (i.e. follow the install instructions for darshan-util here: [https://www.mcs.anl.gov/research/projects/darshan/docs/darshan-util.html](https://www.mcs.anl.gov/research/projects/darshan/docs/darshan-util.html))
-
-```
-cd darshan/darshan-util/ 
-CFLAGS="-I/projects/ovis/darshanConnector/ovis-sps/LDMS_install/include" LDFLAGS="-L/projects/ovis/darshanConnector/ovis-sps/LDMS_install/lib -Wl,-rpath=/projects/ovis/darshanConnector/ovis-sps/LDMS_install/lib/" LIBS="-lldms_sps" ./configure --prefix=/projects/darshan/install
+cd darshan/
+./prepare.sh && ./configure --with-log-path=/projects/darshan/logs --prefix=/projects/darshan/install --with-jobid-env=PBS_JOBID CC=cc --with-dxt-ldms=/projects/ovis/darshanConnector/ovis-sps/LDMS_install
 make && make install
 ```
 
@@ -126,8 +176,9 @@ Setting Up ldmsd\_streams
 
 If you wish to build and install darshan with ldmsd\_streams and test the ldmsd\_streams log file output of the DXT module data then please follow the instructions below:
 
-*   Clone the repo with ldms\_sps library and current edits to the Darshan code: [https://github.com/baallan/ovis.git](https://github.com/baallan/ovis.git) (netlink-notifier branch) & [https://github.com/Snell1224/darshan.git](https://github.com/Snell1224/darshan.git) (darshanConnector branch).
-*   Checkout to the correct branch →  LDMSD: **_git checkout netlink-notifier_** Darshan: **_git checkout darshanConnector_** 
+*   Clone the current OVIS-4 library: [OVIS-LDMS Github Repo (OVIS-4 branch)](https://github.com/ovis-hpc/ovis.git)
+*   Clone forked Darshan code containing current LDMS implementation [darshanConnector_1c1a31c](https://github.com/Snell1224/darshan/tree/darshanConnector_1c1a31c).
+*   Checkout to the correct branch →  LDMSD: **_git checkout OVIS-4_** Darshan: **_git checkout darshanConnector_1c1a31c_** 
 *   Install ldmsd and darshan by following the instructions above.
 *   cd to the ldms install path and create the following .conf file **"hello\_stream\_store.conf"**:
 
@@ -141,10 +192,23 @@ load name=l2_stream_csv_store
 config name=l2_stream_csv_store path=./streams/store container=csv stream=darshanConnector
 ```
 
-*    In the same directory, allocate a commute node and run an ldmsd daemon with the following commands:
+*    In the same directory, allocate a commute node with ```salloc -N 1 --time=1:00:00 -p <partition-name>```
+*    Create a script called "setup-ldms-env.sh" to set up the environment to execute an LDMS daemon:
+```
+TOP=<ldms_install_path> #default is /opt/ovis
+export LD_LIBRARY_PATH="$TOP/lib/:$TOP/lib:$LD_LIBRARY_PATH"
+export LDMSD_PLUGIN_LIBPATH="$TOP/lib/ovis-ldms/"
+export ZAP_LIBPATH="$TOP/lib/ovis-ldms"
+export PATH="$TOP/sbin:$TOP/bin:$PATH"
+export PYTHONPATH="$TOP/lib/python2.7/site-packages/"
+export COMPONENT_ID="1"
+export SAMPLE_INTERVAL="1000000"
+export SAMPLE_OFFSET="0"
+export HOSTNAME="localhost"
+```
+*   Next, run the ldms streams store daemon with the following:
 
 ```
-salloc -N 1 --time=1:00:00 -p <partition-name>
 ldmsd -x sock:10444 -c hello_stream_store.conf -l /tmp/hello_stream_store.log -v DEBUG -r ldmsd.pid
 ```
 
