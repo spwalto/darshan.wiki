@@ -47,8 +47,9 @@ export DARSHAN_LDMS_HOST=<hostname>
 export DARSHAN_LDMS_PORT=<port-number>
 export DARSHAN_LDMS_AUTH=none
 ```
-Setup LDMS Switch for DXT Darshan
--------------------------------------
+# Setup LDMS Switch for DXT Darshan
+
+The following sections with give step by step instructions on how to create the "switch" for enabling/disabling LDMS and for building Darshan with the LDMS library.
 
 Modify Darshan Makefiles
 -----------------------
