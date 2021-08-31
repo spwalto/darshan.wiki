@@ -137,7 +137,8 @@ Running A Test
 
 *   To run all Darshan example tests, you will need to first edit the following file to assign the desired partition name for the sbatch command.
 
-```cd /projects/ovis/darshanConnector/darshan/darshan-test/regression
+```
+cd /projects/ovis/darshanConnector/darshan/darshan-test/regression
 vi cray-module-nersc/runjob.sh
 
 \*INSIDE RUNJOB.SH\*
