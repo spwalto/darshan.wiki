@@ -2,7 +2,7 @@ Darshan and LDMSD Streams Installation Instructions
 =======================================================
 This page provides a brief step-by-step instructions on how to install Darshan on V.
 
-This page contains the current installation process used to install Darshan with LDMS's library in order to implement the ldmsd\_streams functionality to the Darshan code. With this being said, the path directories to ldms install and darshan install can be modified/changes.
+This page contains the current installation process used to install Darshan with LDMS's library in order to implement the ldmsd\_streams functionality to the Darshan code. With this being said, the path directories to ldms install and darshan install can be modified/changed.
 
 The following github repos for this installation process are being used: [OVIS-LDMS Github Repo (OVIS-4 branch)](https://github.com/ovis-hpc/ovis.git) and [Darshan Repo (main branch)](https://github.com/darshan-hpc/darshan.git)
 
@@ -23,6 +23,10 @@ Additional information and instructions on this page include:
 *   How to run an existing Darshan test.
 *   How to run and ldmsd\_streams daemon with the current Darshan code changes. 
 *   Current status of publishing the DXT module data to an ldmsd\_streams daemon.
+
+Current Status
+===========================
+
 
 Setup Environment Variables
 ===========================
