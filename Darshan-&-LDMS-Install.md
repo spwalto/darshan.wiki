@@ -13,6 +13,7 @@ All code modifications were done within the following files:
 *   darshan-dxt.h
 *   darshan-mpiio.c
 *   darshan-posix.c
+*   darshan-hdf5.c
 *   darshan-runtime/lib/Makefile.am
 *   darshan/configure.ac
 
