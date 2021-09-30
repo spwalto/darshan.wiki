@@ -4,6 +4,8 @@ This page provides a brief step-by-step instructions on how to install Darshan o
 
 This page contains the current installation process used to install Darshan with LDMS's library in order to implement the ldmsd\_streams functionality to the Darshan code. With this being said, the path directories to ldms install and darshan install can be modified/changed.
 
+* If you wish to run a simple test with an pre-existing Darshan-LDMS (darshanConnector) code installed on either of these machines then please see [[How To Execute Darshan LDMS]]
+
 The following github repos for this installation process are being used: [OVIS-LDMS Github Repo (OVIS-4 branch)](https://github.com/ovis-hpc/ovis.git) and [Darshan Repo (main branch)](https://github.com/darshan-hpc/darshan.git)
 
 The current code changes made to the Darshan Code (and it's makefiles) can be found under the [darshanConnector_1c1a31c branch](https://github.com/Snell1224/darshan/tree/darshanConnector_1c1a31c) where **1c1a32c** is the commit_id of the Darshan repo when these changes were implemented.
