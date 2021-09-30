@@ -79,7 +79,7 @@ fi
 echo Done.
 done
 ```
-**NOTE:** If you would like to run all tests within /test-cases/src/ then please edit the above "run-all.sh" file to "\*.sh" (line 50).
+**NOTE:** If you would like to run all tests within /test-cases/src/ then please edit the above "run-all.sh" file from "mpi-io-test-dxt.sh" to "\*.sh" (line 50).
 
 ## Run an LDMS streams daemon
 Second, you will want to initialize an ldms streams daemon on a compute node as follows:
