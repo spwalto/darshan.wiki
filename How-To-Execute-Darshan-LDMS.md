@@ -1,6 +1,5 @@
-How To Execute Darshan-LDMS program (i.e. darshanConnector)
-==========================================
-This page will cover the basic steps on how to run a list of tests with the LDMS implemented Darshan code (already installed and built) on V and M. These application tests are part of the Darshan program and can be found under <darshan-prefix>/darshan-test/regression/test-cases/src/. 
+
+This page will cover the basic steps on how to run a list of tests with a pre-existing (installed and built) LDMS implemented Darshan code (i.e. darshanconnector) on V and M. These application tests are part of the Darshan program and can be found under <darshan-prefix>/darshan-test/regression/test-cases/src/. 
 
 Current darshanConnector Location
 ==========================================
@@ -30,7 +29,7 @@ export HDF5_ENABLE_LDMS=0 #set this to 0 - in development
 export EXTRA_ENABLE_LDMS=0 #set this to 0 - in development
 ```
 
-* darshan-test-run.sh - Contains commands to ```make install`` the darshanConnector code and run a (or all) Darshan application tests. 
+* darshan-test-run.sh - Contains commands to ```make install``` the darshanConnector code and run a (or all) Darshan application tests. 
 ```
 #compile code
 cd <darshanConnector-code-path>/darshan/darshan-runtime/lib/
@@ -63,7 +62,7 @@ vi cray-module-nersc/runjob.sh
 # submit job and wait for it to return
 sbatch --wait -N 1 -t 10 -p <name-of-partition> $NODE_CONSTRAINTS --output $DARSHAN_TMP/$$-tmp.out --error $DARSHAN_TMP/$$-tmp.err $DARSHAN_TESTDIR/$DARSHAN_PLATFORM/slurm-submit.sl "$@"
 ```
-* To run the "mpi-io-test" test within /test-cases/src/ then please make sure the following "\*.sh" (line 50) file contains _<mpi-io-test-dxt.sh>_ in the "run-all.sh" file :
+* To run the "mpi-io-test" test within /test-cases/src/ then please make sure the following "run-all.sh" file contains ```<mpi-io-test-dxt.sh>``` (line 50):
 
 ```
 cd <darshan-prefix>/darshan-test/regression
@@ -118,16 +117,19 @@ export HOSTNAME="localhost"
 ldmsd -x sock:10444 -c hello_stream_store.conf -l /tmp/hello_stream_store.log -v DEBUG -r ldmsd.pid
 ```
 
-**NOTE:** To check that the ldmsd daemon is running please run ```ps auwx | grep ldmsd | grep -v grep``` or ```cat /tmp/hello_stream_store.log```
+**NOTE:** To check that the ldmsd daemon is connected running please run ```ps auwx | grep ldmsd | grep -v grep```, ```ldms_ls -h \<hostname\> -x sock -p \<port-number\> -a none -v``` or ```cat /tmp/hello_stream_store.log```
 
-## Execute the Test Scripts
-Once the test scripts have been checked and the LDMS daemon is running and connected. You will then run the following:
+## Execute The Test Script(s)
+Once the test scripts have been checked and the LDMS daemon is running and connected do the following.
+* Open another terminal window (login node) and make sure the environment variables listed in ```set-darshan-<machine-name>-env.sh``` are set up to the correct <port-number> and <host-name> of the current ldmsd daemon running (e.g. in this case it is port 10444 and the hostname is \<username\>@hostname).
+* Next, run the following:
 ```
 cd <path-to-darshanConnector-code>
+source set-darshan-<machine-name>-env.sh
 ./darshan-test-run.sh
 ```
 ## Check Results
-*   Once the "mpi-io-test-dxt.sh" has been executed, run ```cat /tmp/hello_stream_store.log``` in your current terminal window (where the ldmsd daemon is running). You should see a similar output to the one below.
+*   Once the "mpi-io-test-dxt.sh" has been executed, run ```cat /tmp/hello_stream_store.log``` in your current terminal window (login node). You should see a similar output to the one below.
 ```
 > cat /tmp/hello_stream_store.log
 ....
