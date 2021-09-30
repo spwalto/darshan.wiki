@@ -5,8 +5,8 @@ This page will cover the basic steps on how to run a list of tests with the LDMS
 Current darshanConnector Location
 ==========================================
 Below are the current locations of the installed Darshan-LDMS integrated code (i.e. darshanConnector).
-M - darshanConnector install path --> /projects/ovis/<machine-name>/
-V - darshanConnector install path --> /projects/ovis/darshanConnector/ 
+* M - darshanConnector code path --> /projects/ovis/\<machine-name\>/
+* V - darshanConnector code path --> /projects/ovis/darshanConnector/ 
 
 These paths also include the following scripts:
 * set-darshan-<machine-name>-env.sh - Contains all the environment variables that need to be set before running an application test with the darshanConnector code.
@@ -33,12 +33,12 @@ export EXTRA_ENABLE_LDMS=0 #set this to 0 - in development
 * darshan-test-run.sh - Contains commands to ```make install`` the darshanConnector code and run a (or all) Darshan application tests. 
 ```
 #compile code
-cd /projects/ovis/mutrino/darshan/darshan-runtime/lib/
+cd <darshanConnector-code-path>/darshan/darshan-runtime/lib/
 make
 make install
-cd /projects/ovis/mutrino/darshan/darshan-test/regression/
-rm -rf /projects/ovis/mutrino/darshan/test/
-./run-all.sh /projects/ovis/mutrino/darshan/install/ /projects/ovis/mutrino/darshan/test cray-module-nersc/
+cd <darshanConnector-code-path>/darshan-test/regression/
+rm -rf <darshanConnector-code-path>/darshan/test/
+./run-all.sh <darshanConnector-code-path>/darshan/install/ <darshanConnector-code-path>/darshan/test cray-module-nersc/
 ```
 
 * build-darshan-<machine-name>.sh - script build and configure Darshan and link against an LDMS build on the system.
@@ -46,7 +46,7 @@ rm -rf /projects/ovis/mutrino/darshan/test/
 module unload PrgEnv-intel/6.0.9
 module load PrgEnv-gnu
 cd darshan/
-./prepare.sh && ./configure --with-log-path=/projects/ovis/mutrino/darshan/logs --prefix=/projects/ovis/mutrino/darshan/install --with-jobid-env=PBS_JOBID CC=cc --with-dxt-ldms=/projects/ovis/mutrino/ovis/LDMS_install  && make && make install
+./prepare.sh && ./configure --with-log-path=<darshanConnector-code-path>/darshan/logs --prefix=<darshanConnector-code-path>/darshan/install --with-jobid-env=PBS_JOBID CC=cc --with-dxt-ldms=<LDMS-install-path>  && make && make install
 ```
 Run A Single MPIIO Test With DXT 
 ==========================================
