@@ -1,12 +1,14 @@
 Darshan and LDMSD Streams Installation Instructions
 =======================================================
-This page provides a brief step-by-step instructions on how to install Darshan on V.
+This page provides a brief step-by-step instructions on how to install Darshan on V and M.
 
 This page contains the current installation process used to install Darshan with LDMS's library in order to implement the ldmsd\_streams functionality to the Darshan code. With this being said, the path directories to ldms install and darshan install can be modified/changed.
 
 The following github repos for this installation process are being used: [OVIS-LDMS Github Repo (OVIS-4 branch)](https://github.com/ovis-hpc/ovis.git) and [Darshan Repo (main branch)](https://github.com/darshan-hpc/darshan.git)
 
 The current code changes made to the Darshan Code (and it's makefiles) can be found under the [darshanConnector_1c1a31c branch](https://github.com/Snell1224/darshan/tree/darshanConnector_1c1a31c) where **1c1a32c** is the commit_id of the Darshan repo when these changes were implemented.
+
+The OVIS-4 branch version used to link against Darshan can be found under the [sw_netlink_notifier branch](https://github.com/Snell1224/ovis/tree/sw_netlink-notifier). **Please keep in mind that this verion of OVIS is NOT the most recent version of the [OVIS-LDMS Github Repo](https://github.com/ovis-hpc/ovis.git). The Darshan-LDMS implemented code will soon be tested with the most recent version of OVIS.**
 
 All code modifications were done within the following files:
 *   darshan-dxt.c
@@ -17,7 +19,7 @@ All code modifications were done within the following files:
 *   darshan-runtime/lib/Makefile.am
 *   darshan/configure.ac
 
-An additional "check\_ldms.m4" file located in maint/configs/ was created to build the Darshan program against the LDMS library and check for libraries required to implement the ldms "ldmsd_streams" plugin. This check is done when adding the arguement ```--with-dxt-ldms=<path-to-LDMS-install>``` at the end of ```./configure``` (please see Configure & Install).
+An additional "check\_ldms.m4" file located in maint/configs/ was created to build the Darshan program against the LDMS library and check for libraries required to implement the ldms "ldmsd_streams" plugin. This check is done when adding the argument ```--with-dxt-ldms=<path-to-LDMS-install>``` at the end of ```./configure``` (please see Configure & Install).
 
 Additional information and instructions on this page include:
 
@@ -33,33 +35,32 @@ Current Status
     * STDIO
     * HDF5 (coming soon)
 
-Setup Environment Variables
+DARSHAN INSTALL - Setup Environment Variables
 ===========================
 
 Below are the ENV variables set in order to build and install Darshan. This file can be found in /projects/ovis/darshanConnector/setup-darshan.sh. Run "source" to set the Darshan and LDMS env variables.
 
 **NOTE:** Please keep in mind the current LDMS\_install directory is a git branch version of OVIS-4 and is currently implemented to gather DXT module data.
 
-* If you wish to install darshan by itself (without LDMS) then please remove "LD_LIBRARY_PATH".
+* **If you wish to install darshan by itself (without LDMS) then please remove "LD_LIBRARY_PATH".**
 ```
 module unload PrgEnv-intel/6.0.9
 module load PrgEnv-gnu
-export LD_PRELOAD=/projects/darshan/install/lib/libdarshan.so
+export LD_PRELOAD=<path-to-darshan-install>/lib/libdarshan.so
 export DXT_ENABLE_IO_TRACE=1
 #set LDMS switch to 1 (true) to execute LDMS streams
-export DXT_ENABLE_LDMS=1
-export LD_LIBRARY_PATH=/projects/ovis/darshanConnector/ovis-sps/LDMS_install/lib/
-#set env variables for ldms_streams daemon testing
+export LD_LIBRARY_PATH=<path-to-LDMS-install>/lib/
+#set env variables for ldms streams daemon testing
 export DARSHAN_LDMS_STREAM=darshanConnector
 export DARSHAN_LDMS_XPRT=sock
 export DARSHAN_LDMS_HOST=<hostname>
 export DARSHAN_LDMS_PORT=<port-number>
 export DARSHAN_LDMS_AUTH=none
 # determine which modules we want to publish to ldms streams 
-export DXT_ENABLE_LDMS=1 
+export DXT_ENABLE_LDMS=1 # posix and mpiio data will be collected
 export STDIO_ENABLE_LDMS=1
-export HDF5_ENABLE_LDMS=0
-export EXTRA_ENABLE_LDMS=0
+export HDF5_ENABLE_LDMS=0 #set this to 0 - in development
+export EXTRA_ENABLE_LDMS=0 #set this to 0 - in development
 ```
 # Setup LDMS Switch for DXT Darshan
 
@@ -70,9 +71,9 @@ Modify Darshan Makefiles
 
 *   Only the darshan-runtime/lib/Makefile.am will need to be modified to include LDMS's library. Please include the following to the darshan-runtime/lib/Makefile.am file.
 
-**NOTE:** Please keep in mind the current LDMS\_install directory is a git branch version of OVIS-4 and is currently implemented to gather DXT module data.
+**NOTE:** Please keep in mind the current LDMS\_install directory is a git branch version of OVIS-4 (i.e. it is not the most recent version of OVIS-4). 
 
-*   If you wish to build and install darshan by itself (without LDMSD) then please skip this step. No changes will need to be made to the Makefile.am.
+*   **If you wish to build and install darshan by itself (without LDMSD) then please skip this step. No changes will need to be made to the Makefile.am.**
 ```
 ...
 #line 97
@@ -138,7 +139,7 @@ Configure & Install 
 
 *   Below are the commands to configure and build all of Darshan (both darshan-runtime and darshan-util). Once the .m4 file has been created and the Makefile.am has been modified, then please run the following commands:
 
-**NOTE:** Please keep in mind the current LDMS\_install directory is a git branch version of OVIS-4 and is currently implemented to gather DXT module data.
+**NOTE:** Please keep in mind the current LDMS\_install directory is a git branch version of OVIS-4 (i.e. it is not the most recent version of OVIS-4).
 
 ```
 cd darshan/
@@ -152,7 +153,7 @@ Running A Test
 *   To run all Darshan example tests, you will need to first edit the following file to assign the desired partition name for the sbatch command.
 
 ```
-cd /projects/ovis/darshanConnector/darshan/darshan-test/regression
+cd <darshan-prefix>/darshan-test/regression
 vi cray-module-nersc/runjob.sh
 
 \*INSIDE RUNJOB.SH\*
@@ -163,8 +164,8 @@ sbatch --wait -N 1 -t 10 -p <name-of-partition> $NODE_CONSTRAINTS --output $DARS
 *   Next, if you want to run all tests then run the following commands with in the directory: /darshan/darshan-test/regression:
 
 ```
-cd /projects/ovis/darshanConnector/darshan/darshan-test/regression/
-./run-all.sh /projects/darshan/install /projects/darshan/test cray-module-nersc
+cd <darshan-prefix>/darshan-test/regression/
+./run-all.sh <path-to-darshan-install> <path-to-darshan-test> cray-module-nersc
 ```
 
 The sbatch output runs will be saved to /projects/darshan/test (this can be any directory) along with Darshan's output files (binary and parsed) for all Darshan tests located in darshan/darshan-test/regression/test-cases/....
@@ -172,7 +173,7 @@ The sbatch output runs will be saved to /projects/darshan/test (this can be any 
 **NOTE:** If you would only like to run a single test within /test-cases/ then please edit the following "\*.sh" (line 50) to _<name-of-test-from-test-case-dir.sh>_ in the "run-all.sh" file :
 
 ```
-cd /projects/ovis/darshanConnector/darshan/darshan-test/regression
+cd <darshan-prefix>/darshan-test/regression
 vi run-all.sh
 
 \*INSIDE RUN-ALL.SH (line 50-58)\*
