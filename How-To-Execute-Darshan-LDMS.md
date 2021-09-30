@@ -117,7 +117,7 @@ export HOSTNAME="localhost"
 ldmsd -x sock:10444 -c hello_stream_store.conf -l /tmp/hello_stream_store.log -v DEBUG -r ldmsd.pid
 ```
 
-**NOTE:** To check that the ldmsd daemon is connected running please run ```ps auwx | grep ldmsd | grep -v grep```, ```ldms_ls -h \<hostname\> -x sock -p \<port-number\> -a none -v``` or ```cat /tmp/hello_stream_store.log```
+**NOTE:** To check that the ldmsd daemon is connected running please run ```ps auwx | grep ldmsd | grep -v grep```, ```ldms_ls -h <hostname> -x sock -p <port-number> -a none -v``` or ```cat /tmp/hello_stream_store.log```
 
 ## Execute The Test Script(s)
 Once the test scripts have been checked and the LDMS daemon is running and connected do the following.
@@ -129,7 +129,7 @@ source set-darshan-<machine-name>-env.sh
 ./darshan-test-run.sh
 ```
 ## Check Results
-*   Once the "mpi-io-test-dxt.sh" has been executed, run ```cat /tmp/hello_stream_store.log``` in your current terminal window (login node). You should see a similar output to the one below.
+*   Once the "mpi-io-test-dxt.sh" has been executed, run ```cat /tmp/hello_stream_store.log``` on the terminal window where the ldmsd is running (compute node). You should see a similar output to the one below.
 ```
 > cat /tmp/hello_stream_store.log
 ....
