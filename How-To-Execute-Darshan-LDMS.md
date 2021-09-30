@@ -8,7 +8,7 @@ Below are the current locations of the installed Darshan-LDMS integrated code (i
 * V - darshanConnector code path --> /projects/ovis/darshanConnector/ 
 
 These paths also include the following scripts:
-* set-darshan-<machine-name>-env.sh - Contains all the environment variables that need to be set before running an application test with the darshanConnector code.
+* set-darshan-\<machine-name\>-env.sh - Contains all the environment variables that need to be set before running an application test with the darshanConnector code.
 ```
 module unload PrgEnv-intel/6.0.9
 module load PrgEnv-gnu
@@ -40,7 +40,7 @@ rm -rf <darshanConnector-code-path>/darshan/test/
 ./run-all.sh <darshanConnector-code-path>/darshan/install/ <darshanConnector-code-path>/darshan/test cray-module-nersc/
 ```
 
-* build-darshan-<machine-name>.sh - script build and configure Darshan and link against an LDMS build on the system.
+* build-darshan-\<machine-name\>.sh - script build and configure Darshan and link against an LDMS build on the system.
 ```
 module unload PrgEnv-intel/6.0.9
 module load PrgEnv-gnu
