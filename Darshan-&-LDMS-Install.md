@@ -21,7 +21,7 @@ All code modifications were done within the following files:
 *   darshan-runtime/lib/Makefile.am
 *   darshan/configure.ac
 
-An additional "check\_ldms.m4" file located in maint/configs/ was created to build the Darshan program against the LDMS library and check for libraries required to implement the ldms "ldmsd_streams" plugin. This check is done when adding the argument ```--with-dxt-ldms=<path-to-LDMS-install>``` at the end of ```./configure``` (please see Configure & Install).
+An additional "check\_ldms.m4" file located in maint/configs/ was created to build the Darshan program against the LDMS library and check for libraries required to implement the ldms "ldmsd_streams" plugin. This check is done when adding the argument ```--with-ldms=<path-to-LDMS-install>``` at the end of ```./configure``` (please see Configure & Install).
 
 Additional information and instructions on this page include:
 
@@ -49,7 +49,6 @@ Below are the ENV variables set in order to build and install Darshan. This file
 module unload PrgEnv-intel/6.0.9
 module load PrgEnv-gnu
 export LD_PRELOAD=<path-to-darshan-install>/lib/libdarshan.so
-export DXT_ENABLE_IO_TRACE=1
 #set LDMS switch to 1 (true) to execute LDMS streams
 export LD_LIBRARY_PATH=<path-to-LDMS-install>/lib/
 #set env variables for ldms streams daemon testing
@@ -60,6 +59,8 @@ export DARSHAN_LDMS_PORT=<port-number>
 export DARSHAN_LDMS_AUTH=none
 # determine which modules we want to publish to ldms streams 
 export DXT_ENABLE_LDMS=1 # posix and mpiio data will be collected
+export MPIIO_ENABLE_LDMS=1 #optional -- if dxt is not enabled for Darshan.
+export POSIX_ENABLE_LDMS=1 #optional -- if dxt is not enabled for Darshan.
 export STDIO_ENABLE_LDMS=1
 export HDF5_ENABLE_LDMS=0 #set this to 0 - in development
 export EXTRA_ENABLE_LDMS=0 #set this to 0 - in development
@@ -79,7 +80,7 @@ Modify Darshan Makefiles
 ```
 ...
 #line 97
-if HAVE_DXT_LDMS
+if HAVE_LDMS
 libdarshan_la_LIBADD += -lldmsd_stream -lldms -lovis_json -lcoll -lldms_sps
 libdarshan_la_CPPFLAGS += -I$(LDMS_HOME)/include
 libdarshan_la_LDFLAGS = -L$(LDMS_HOME)/lib -Wl,-rpath=$(LDMS_HOME)/lib
@@ -97,10 +98,10 @@ Create an .m4 file
 AC_DEFUN([CHECK_LDMS],
 [
 
-AC_ARG_WITH(dxt-ldms,
-[  --with-dxt-ldms=DIR root directory path of ldms installation [defaults to
+AC_ARG_WITH(ldms,
+[  --with-ldms=DIR root directory path of ldms installation [defaults to
                     /usr/local or /usr if not found in /usr/local]
-  --with-dxt-ldms to disable ldms usage completely],
+  --with-ldms to disable ldms usage completely],
 [if test "$withval" != no ; then
   if test -d "$withval"
   then
@@ -121,7 +122,7 @@ AC_CHECK_HEADERS([ldms/ldms.h ldms/ldmsd_stream.h ovis_json/ovis_json.h ldms/ldm
         [AC_MSG_ERROR(One or more LDMS headers not found)])
 
 AS_IF([test "x$ldms_found_stream_headers" = "xyes"],
-        [AC_DEFINE([HAVE_DXT_LDMS],[1], [Define if standard LDMS library headers exist]) AM_CONDITIONAL([HAVE_DXT_LDMS],[test "x$ldms_found_stream_headers" = "xyes"])],
+        [AC_DEFINE([HAVE_LDMS],[1], [Define if standard LDMS library headers exist]) AM_CONDITIONAL([HAVE_LDMS],[test "x$ldms_found_stream_headers" = "xyes"])],
         [AC_MSG_ERROR([Unable to find the standard LDMS headers for DXT])])
 ])
 ```
@@ -145,7 +146,7 @@ Configure & Install 
 
 ```
 cd darshan/
-./prepare.sh && ./configure --with-log-path=/projects/darshan/logs --prefix=/projects/darshan/install --with-jobid-env=PBS_JOBID CC=cc --with-dxt-ldms=/projects/ovis/darshanConnector/ovis-sps/LDMS_install
+./prepare.sh && ./configure --with-log-path=/projects/darshan/logs --prefix=/projects/darshan/install --with-jobid-env=PBS_JOBID CC=cc --with-ldms=/projects/ovis/darshanConnector/ovis-sps/LDMS_install
 make && make install
 ```
 
