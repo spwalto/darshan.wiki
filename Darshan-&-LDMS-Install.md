@@ -10,7 +10,7 @@ The following github repos for this installation process are being used: [OVIS-L
 
 The current code changes made to the Darshan Code (and it's makefiles) can be found under the [darshanConnector_1c1a31c branch](https://github.com/Snell1224/darshan/tree/darshanConnector_1c1a31c) where **1c1a32c** is the commit_id of the Darshan repo when these changes were implemented.
 
-The OVIS-4 branch version used to link against Darshan can be found under the [sw_netlink_notifier branch](https://github.com/Snell1224/ovis/tree/sw_netlink-notifier). **Please keep in mind that this verion of OVIS is NOT the most recent version of the [OVIS-LDMS Github Repo](https://github.com/ovis-hpc/ovis.git). The Darshan-LDMS implemented code will soon be tested with the most recent version of OVIS.**
+**The Darshan-LDMS implemented code is using and has been tested with the most recent version of OVIS.**
 
 All code modifications were done within the following files:
 *   darshan-dxt.c
@@ -42,8 +42,6 @@ DARSHAN INSTALL - Setup Environment Variables
 
 Below are the ENV variables set in order to build and install Darshan. This file can be found in /projects/ovis/darshanConnector/setup-darshan.sh. Run "source" to set the Darshan and LDMS env variables.
 
-**NOTE:** Please keep in mind the current LDMS\_install directory is a git branch version of OVIS-4 and is currently implemented to gather DXT module data.
-
 * **If you wish to install darshan by itself (without LDMS) then please remove "LD_LIBRARY_PATH".**
 ```
 module unload PrgEnv-intel/6.0.9
@@ -72,9 +70,7 @@ The following sections with give step by step instructions on how to create the 
 Modify Darshan Makefiles
 -----------------------
 
-*   Only the darshan-runtime/lib/Makefile.am will need to be modified to include LDMS's library. Please include the following to the darshan-runtime/lib/Makefile.am file.
-
-**NOTE:** Please keep in mind the current LDMS\_install directory is a git branch version of OVIS-4 (i.e. it is not the most recent version of OVIS-4). 
+*   Only the darshan-runtime/lib/Makefile.am will need to be modified to include LDMS's library. Please include the following to the darshan-runtime/lib/Makefile.am file. 
 
 *   **If you wish to build and install darshan by itself (without LDMSD) then please skip this step. No changes will need to be made to the Makefile.am.**
 ```
@@ -141,8 +137,6 @@ Configure & Install 
 -------------------------------------
 
 *   Below are the commands to configure and build all of Darshan (both darshan-runtime and darshan-util). Once the .m4 file has been created and the Makefile.am has been modified, then please run the following commands:
-
-**NOTE:** Please keep in mind the current LDMS\_install directory is a git branch version of OVIS-4 (i.e. it is not the most recent version of OVIS-4).
 
 ```
 cd darshan/
