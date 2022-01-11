@@ -1,6 +1,6 @@
 Darshan and LDMSD Streams Installation Instructions
 =======================================================
-This page provides a brief step-by-step instructions on how to install Darshan on V and M.
+This page provides a brief step-by-step instructions on how to install Darshan.
 
 This page contains the current installation process used to install Darshan with LDMS's library in order to implement the ldmsd\_streams functionality to the Darshan code. With this being said, the path directories to ldms install and darshan install can be modified/changed.
 
