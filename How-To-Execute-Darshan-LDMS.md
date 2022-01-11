@@ -13,7 +13,6 @@ These paths also include the following scripts:
 module unload PrgEnv-intel/6.0.9
 module load PrgEnv-gnu
 export LD_PRELOAD=<path-to-darshan-install>/lib/libdarshan.so
-#set LDMS switch to 1 (true) to execute LDMS streams
 export LD_LIBRARY_PATH=<path-to-LDMS-install>/lib/
 #set env variables for ldms streams daemon testing
 export DARSHAN_LDMS_STREAM=darshanConnector
@@ -22,12 +21,12 @@ export DARSHAN_LDMS_HOST=<hostname>
 export DARSHAN_LDMS_PORT=<port-number>
 export DARSHAN_LDMS_AUTH=none
 # determine which modules we want to publish to ldms streams 
-export DXT_ENABLE_LDMS=1 # posix and mpiio data will be collected
-export MPIIO_ENABLE_LDMS=1 #optional -- if dxt is not enabled for Darshan.
-export POSIX_ENABLE_LDMS=1 #optional -- if dxt is not enabled for Darshan.
-export STDIO_ENABLE_LDMS=1
-export HDF5_ENABLE_LDMS=0 #set this to 0 - in development
-export EXTRA_ENABLE_LDMS=0 #set this to 0 - in development
+#export DXT_ENABLE_LDMS= # posix and mpiio data will be collected
+#export MPIIO_ENABLE_LDMS= #optional only if DXT is not enabled.
+#export POSIX_ENABLE_LDMS= #optional only if DXT is not enabled. 
+#export STDIO_ENABLE_LDMS=
+#export HDF5_ENABLE_LDMS= 
+#export EXTRA_ENABLE_LDMS= 
 ```
 
 * darshan-test-run.sh - Contains commands to ```make install``` the darshanConnector code and run a (or all) Darshan application tests. 
@@ -63,7 +62,7 @@ vi cray-module-nersc/runjob.sh
 # submit job and wait for it to return
 sbatch --wait -N 1 -t 10 -p <name-of-partition> $NODE_CONSTRAINTS --output $DARSHAN_TMP/$$-tmp.out --error $DARSHAN_TMP/$$-tmp.err $DARSHAN_TESTDIR/$DARSHAN_PLATFORM/slurm-submit.sl "$@"
 ```
-* To run the "mpi-io-test" test within /test-cases/src/ then please make sure the following "run-all.sh" file contains ```<mpi-io-test-dxt.sh>``` (line 50):
+* To run Darshan's example "mpi-io-test" test within /test-cases/src/ then please make sure the following "run-all.sh" file contains ```<mpi-io-test-dxt.sh>``` (line 50):
 
 ```
 cd <darshan-prefix>/darshan-test/regression
