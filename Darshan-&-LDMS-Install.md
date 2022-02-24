@@ -8,7 +8,7 @@ This page contains the current installation process used to install Darshan with
 
 The following github repos for this installation process are being used: [OVIS-LDMS Github Repo (OVIS-4 branch)](https://github.com/ovis-hpc/ovis.git) and [Darshan Repo (main branch)](https://github.com/darshan-hpc/darshan.git)
 
-The current code changes made to the Darshan Code (and it's makefiles) can be found under the [darshanConnector_1c1a31c branch](https://github.com/Snell1224/darshan/tree/darshanConnector_1c1a31c) where **1c1a32c** is the commit_id of the Darshan repo when these changes were implemented.
+The current code changes made to the Darshan Code (and it's makefiles) can be found under the [darshanConnector_1c1a31c branch](https://github.com/Snell1224/darshan/tree/darshan_343ca93) where **343ca93** is the commit_id of the Darshan repo when these changes were implemented.
 
 **The Darshan-LDMS implemented code is using and has been tested with the most recent version of OVIS.**
 
@@ -41,12 +41,11 @@ Current Status
 DARSHAN INSTALL - Setup Environment Variables
 ===========================
 
-Below are the ENV variables set in order to build and install Darshan. This file can be found in /projects/ovis/darshanConnector/setup-darshan.sh. Run "source" to set the Darshan and LDMS env variables.
+Below are the ENV variables set in order to build and install Darshan. This file can be found in /projects/ovis/darshanConnector/setup-darshan-voltrino-env.sh. Run "source" to set the Darshan and LDMS env variables.
 
 * **If you wish to install darshan by itself (without LDMS) then please remove "LD_LIBRARY_PATH".**
 ```
-module unload PrgEnv-intel/6.0.9
-module load PrgEnv-gnu
+module swap PrgEnv-intel/6.0.9 PrgEnv-gnu
 export LD_PRELOAD=<path-to-darshan-install>/lib/libdarshan.so
 export LD_LIBRARY_PATH=<path-to-LDMS-install>/lib/
 #set env variables for ldms streams daemon testing
@@ -139,9 +138,17 @@ Configure & Install 
 *   Below are the commands to configure and build all of Darshan (both darshan-runtime and darshan-util). Once the .m4 file has been created and the Makefile.am has been modified, then please run the following commands:
 
 ```
+#module swap PrgEnv-intel/6.0.9 PrgEnv-gnu
+module load cray-hdf5-parallel
 cd darshan/
-./prepare.sh && ./configure --with-log-path=/projects/darshan/logs --prefix=/projects/darshan/install --with-jobid-env=PBS_JOBID CC=cc --with-ldms=/projects/ovis/darshanConnector/ovis-sps/LDMS_install
-make && make install
+./prepare.sh && cd build/
+../configure --with-log-path=/projects/darshan/logs --prefix=/projects/darshan/install --with-jobid-env=PBS_JOBID CC=mpicc --with-ldms=/projects/ovis/darshanConnector/ovis/LDMS_install && make && make install
+#../configure --with-log-path=/projects/darshan/logs --prefix=/projects/darshan/install --with-jobid-env=PBS_JOBID CC=cc --with-ldms=/projects/ovis/darshanConnector/ovis/LDMS_install --enable-hdf5-mod --with-hdf5=/opt/cray/pe/hdf5-parallel/1.12.0.0/gnu/8.2  && make && make install
+```
+* This can also be found in the /projects/ovis/darshanConnector/build-darshan.sh file. 
+* To build HDF5 module for darshan, you must first load the module with ```module load cray-hdf5-parallel``` then run configure as follows: 
+```
+../configure --with-log-path=/projects/darshan/logs --prefix=/projects/darshan/install --with-jobid-env=PBS_JOBID CC=cc --with-ldms=/projects/ovis/darshanConnector/ovis/LDMS_install --enable-hdf5-mod --with-hdf5=/opt/cray/pe/hdf5-parallel/1.12.0.0/gnu/8.2  && make && make install
 ```
 
 Running A Test
@@ -164,6 +171,7 @@ sbatch --wait -N 1 -t 10 -p <name-of-partition> $NODE_CONSTRAINTS --output $DARS
 cd <darshan-prefix>/darshan-test/regression/
 ./run-all.sh <path-to-darshan-install> <path-to-darshan-test> cray-module-nersc
 ```
+* Make sure to set the environment first (i.e. source set-darshan-voltrino-env.sh) before you run the above commands (if you are running Darshan with LDMS enabled).
 
 The sbatch output runs will be saved to /projects/darshan/test (this can be any directory) along with Darshan's output files (binary and parsed) for all Darshan tests located in darshan/darshan-test/regression/test-cases/....
 
@@ -184,6 +192,7 @@ fi
 echo Done.
 done
 ```
+* A script called "darshan-test-run.sh" found in /projects/ovis/darshanConnector/ contains the commands to run a Darshan example test. You will just need to execute the script with ```./darshan-test-run.sh```
 
 Setting Up ldmsd\_streams
 -------------------------
@@ -191,8 +200,8 @@ Setting Up ldmsd\_streams
 If you wish to build and install darshan with ldmsd\_streams and test the ldmsd\_streams log file output of the DXT module data then please follow the instructions below:
 
 *   Clone the current OVIS-4 library: [OVIS-LDMS Github Repo (OVIS-4 branch)](https://github.com/ovis-hpc/ovis.git)
-*   Clone forked Darshan code containing current LDMS implementation [darshanConnector_1c1a31c](https://github.com/Snell1224/darshan/tree/darshanConnector_1c1a31c).
-*   Checkout to the correct branch →  LDMSD: **_git checkout OVIS-4_** Darshan: **_git checkout darshanConnector_1c1a31c_** 
+*   Clone forked Darshan code containing current LDMS implementation [darshan__343ca93](https://github.com/Snell1224/darshan/tree/darshan__343ca93).
+*   Checkout to the correct branch →  LDMSD: **_git checkout OVIS-4_** Darshan: **_git checkout darshan__343ca93_** 
 *   Install ldmsd and darshan by following the instructions above.
 *   cd to the ldms install path and create the following .conf file **"hello\_stream\_store.conf"**:
 
