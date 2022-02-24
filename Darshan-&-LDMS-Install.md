@@ -8,7 +8,7 @@ This page contains the current installation process used to install Darshan with
 
 The following github repos for this installation process are being used: [OVIS-LDMS Github Repo (OVIS-4 branch)](https://github.com/ovis-hpc/ovis.git) and [Darshan Repo (main branch)](https://github.com/darshan-hpc/darshan.git)
 
-The current code changes made to the Darshan Code (and it's makefiles) can be found under the [darshanConnector_1c1a31c branch](https://github.com/Snell1224/darshan/tree/darshan_343ca93) where **343ca93** is the commit_id of the Darshan repo when these changes were implemented.
+The current code changes made to the Darshan Code (and it's makefiles) can be found under the [darshan_343ca93 branch](https://github.com/Snell1224/darshan/tree/darshan_343ca93) where **343ca93** is the commit_id of the Darshan repo when these changes were implemented.
 
 **The Darshan-LDMS implemented code is using and has been tested with the most recent version of OVIS.**
 
@@ -243,45 +243,13 @@ ldmsd -x sock:10444 -c hello_stream_store.conf -l /tmp/hello_stream_store.log -v
 ```
 > cat /tmp/darshan_output.json
 ....
-Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53023,"rank":3,"ProducerName":"nid00052","file":"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat","record_id":1601543006480890062,"module":"POSIX","type":"MET","max_byte":-1,"switches":-1,"flushes":-1,"cnt":1,"op":"opens_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.00,"timestamp":1645209323.082951}]}", msg_len: 401, entity: 0x155544084aa0
+Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53023,"rank":3,"ProducerName":"nid00052","file":"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat","record_id":1601543006480890062,"module":"POSIX","type":"MET","max_byte":-1,"switches":-1,"flushes":-1,"cnt":1,"op":"opens_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.00,"timestamp":1645209323.082951}]}", msg_len: 401, entity: 0x155544084aa0
 
 Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53023,"rank":3,"ProducerName":"nid00052","file":"N/A","record_id":1601543006480890062,"module":"POSIX","type":"MOD","max_byte":-1,"switches":-1,"flushes":-1,"cnt":1,"op":"closes_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.00,"timestamp":1645209323.083581}]}", msg_len: 353, entity: 0x155544083f60
 
-Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53023,"rank":3,"ProducerName":"nid00052","file":"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat","record_id":1601543006480890062,"module":"POSIX","type":"MET","max_byte":-1,"switches":-1,"flushes":-1,"cnt":2,"op":"opens_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.00,"timestamp":1645209323.083951}]}", msg_len: 401, entity: 0x155544388900
+Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53023,"rank":3,"ProducerName":"nid00052","file":"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat","record_id":1601543006480890062,"module":"POSIX","type":"MET","max_byte":-1,"switches":-1,"flushes":-1,"cnt":2,"op":"opens_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.00,"timestamp":1645209323.083951}]}", msg_len: 401, entity: 0x155544388900
 
-Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53023,"rank":3,"ProducerName":"nid00052","file":"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat","record_id":1601543006480890062,"module":"MPIIO","type":"MET","max_byte":-1,"switches":-1,"flushes":-1,"cnt":1,"op":"opens_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.01,"timestamp":1645209323.084066}]}", msg_len: 401, entity: 0x155544084e30
-
-Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53021,"rank":1,"ProducerName":"nid00052","file":"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat","record_id":1601543006480890062,"module":"POSIX","type":"MET","max_byte":-1,"switches":-1,"flushes":-1,"cnt":1,"op":"opens_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.00,"timestamp":1645209323.084113}]}", msg_len: 401, entity: 0x155544084aa0
-
-Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53021,"rank":1,"ProducerName":"nid00052","file":"N/A","record_id":1601543006480890062,"module":"POSIX","type":"MOD","max_byte":-1,"switches":-1,"flushes":-1,"cnt":1,"op":"closes_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.00,"timestamp":1645209323.084230}]}", msg_len: 353, entity: 0x155544086030
-
-Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53021,"rank":1,"ProducerName":"nid00052","file":"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat","record_id":1601543006480890062,"module":"POSIX","type":"MET","max_byte":-1,"switches":-1,"flushes":-1,"cnt":2,"op":"opens_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.00,"timestamp":1645209323.084294}]}", msg_len: 401, entity: 0x155544389620
-
-Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53021,"rank":1,"ProducerName":"nid00052","file":"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat","record_id":1601543006480890062,"module":"MPIIO","type":"MET","max_byte":-1,"switches":-1,"flushes":-1,"cnt":1,"op":"opens_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.01,"timestamp":1645209323.084340}]}", msg_len: 401, entity: 0x155544388b80
-
-Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53022,"rank":2,"ProducerName":"nid00052","file":"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat","record_id":1601543006480890062,"module":"POSIX","type":"MET","max_byte":-1,"switches":-1,"flushes":-1,"cnt":1,"op":"opens_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.00,"timestamp":1645209323.084115}]}", msg_len: 401, entity: 0x15554438b030
-
-Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53022,"rank":2,"ProducerName":"nid00052","file":"N/A","record_id":1601543006480890062,"module":"POSIX","type":"MOD","max_byte":-1,"switches":-1,"flushes":-1,"cnt":1,"op":"closes_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.00,"timestamp":1645209323.084236}]}", msg_len: 353, entity: 0x155544389d90
-
-Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53022,"rank":2,"ProducerName":"nid00052","file":"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat","record_id":1601543006480890062,"module":"POSIX","type":"MET","max_byte":-1,"switches":-1,"flushes":-1,"cnt":2,"op":"opens_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.00,"timestamp":1645209323.084300}]}", msg_len: 401, entity: 0x155544084020
-
-Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53022,"rank":2,"ProducerName":"nid00052","file":"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat","record_id":1601543006480890062,"module":"MPIIO","type":"MET","max_byte":-1,"switches":-1,"flushes":-1,"cnt":1,"op":"opens_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.01,"timestamp":1645209323.084345}]}", msg_len: 401, entity: 0x155544388b8
-.....
-Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53020,"rank":0,"ProducerName":"nid00052","file":"N/A","record_id":1601543006480890062,"module":"POSIX","type":"MOD","max_byte":16777215,"switches":1,"flushes":-1,"cnt":1,"op":"reads_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":0,"len":16777216,"dur":0.00,"timestamp":1645209323.597673}]}", msg_len: 362, entity: 0x15554438afe0
-
-Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53020,"rank":0,"ProducerName":"nid00052","file":"N/A","record_id":1601543006480890062,"module":"MPIIO","type":"MOD","max_byte":-1,"switches":1,"flushes":-1,"cnt":1,"op":"reads_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":0,"len":16777216,"dur":0.00,"timestamp":1645209323.597729}]}", msg_len: 356, entity: 0x155544083f60
-
-Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53020,"rank":0,"ProducerName":"nid00052","file":"N/A","record_id":1601543006480890062,"module":"POSIX","type":"MOD","max_byte":-1,"switches":-1,"flushes":-1,"cnt":2,"op":"closes_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.01,"timestamp":1645209323.597767}]}", msg_len: 353, entity: 0x15554438afe0
-
-Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53020,"rank":0,"ProducerName":"nid00052","file":"N/A","record_id":1601543006480890062,"module":"MPIIO","type":"MOD","max_byte":-1,"switches":-1,"flushes":-1,"cnt":2,"op":"closes_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.01,"timestamp":1645209323.597794}]}", msg_len: 353, entity: 0x155544388fc0
-
-Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53020,"rank":0,"ProducerName":"nid00052","file":"<STDIN>","record_id":14734109647742566553,"module":"STDIO","type":"MET","max_byte":-1,"switches":-1,"flushes":-1,"cnt":1,"op":"opens_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.00,"timestamp":0.000000}]}", msg_len: 348, entity: 0x155544389c30
-
-Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53020,"rank":0,"ProducerName":"nid00052","file":"<STDOUT>","record_id":15920181672442173319,"module":"STDIO","type":"MET","max_byte":-1,"switches":-1,"flushes":-1,"cnt":1,"op":"opens_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.00,"timestamp":0.000000}]}", msg_len: 349, entity: 0x155544083f60
-
-Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53020,"rank":0,"ProducerName":"nid00052","file":"<STDERR>","record_id":7238257241479193519,"module":"STDIO","type":"MET","max_byte":-1,"switches":-1,"flushes":-1,"cnt":1,"op":"opens_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.00,"timestamp":0.000000}]}", msg_len: 348, entity: 0x15554438c870
-
-Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53020,"rank":0,"ProducerName":"nid00052","file":"N/A","record_id":7238257241479193519,"module":"STDIO","type":"MOD","max_byte":54,"switches":-1,"flushes":0,"cnt":1,"op":"writes_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":0,"len":55,"dur":0.00,"timestamp":1645209323.598175}]}", msg_len: 351, entity: 0x15554438afe0
+Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53023,"rank":3,"ProducerName":"nid00052","file":"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat","record_id":1601543006480890062,"module":"MPIIO","type":"MET","max_byte":-1,"switches":-1,"flushes":-1,"cnt":1,"op":"opens_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.01,"timestamp":1645209323.084066}]}", msg_len: 401, entity: 0x155544084e30
 ...
 ```
 
@@ -293,22 +261,22 @@ streams\_csv\_store OUTPUT
 ```
 >  cat streams/store/csv/darshanConnector.1629147672
 #module,ProducerName,switches,file,rank,flushes,record_id,max_byte,type,job_id,op,cnt,seg:off,seg:pt_sel,seg:dur,seg:len,seg:ndims,seg:reg_hslab,seg:irreg_hslab,seg:data_set,seg:npoints,seg:timestamp
-"POSIX","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",3,-1,1601543006480890062,-1,"MET",53023,"opens_segment",1,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.082951
+"POSIX","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",3,-1,1601543006480890062,-1,"MET",53023,"opens_segment",1,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.082951
 "POSIX","nid00052",-1,"N/A",3,-1,1601543006480890062,-1,"MOD",53023,"closes_segment",1,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.083581
-"POSIX","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",3,-1,1601543006480890062,-1,"MET",53023,"opens_segment",2,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.083951
-"MPIIO","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",3,-1,1601543006480890062,-1,"MET",53023,"opens_segment",1,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.084066
-"POSIX","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",1,-1,1601543006480890062,-1,"MET",53021,"opens_segment",1,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.084113
+"POSIX","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",3,-1,1601543006480890062,-1,"MET",53023,"opens_segment",2,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.083951
+"MPIIO","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",3,-1,1601543006480890062,-1,"MET",53023,"opens_segment",1,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.084066
+"POSIX","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",1,-1,1601543006480890062,-1,"MET",53021,"opens_segment",1,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.084113
 "POSIX","nid00052",-1,"N/A",1,-1,1601543006480890062,-1,"MOD",53021,"closes_segment",1,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.084230
-"POSIX","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",1,-1,1601543006480890062,-1,"MET",53021,"opens_segment",2,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.084294
-"MPIIO","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",1,-1,1601543006480890062,-1,"MET",53021,"opens_segment",1,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.084340
-"POSIX","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",2,-1,1601543006480890062,-1,"MET",53022,"opens_segment",1,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.084115
+"POSIX","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",1,-1,1601543006480890062,-1,"MET",53021,"opens_segment",2,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.084294
+"MPIIO","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",1,-1,1601543006480890062,-1,"MET",53021,"opens_segment",1,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.084340
+"POSIX","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",2,-1,1601543006480890062,-1,"MET",53022,"opens_segment",1,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.084115
 "POSIX","nid00052",-1,"N/A",2,-1,1601543006480890062,-1,"MOD",53022,"closes_segment",1,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.084236
-"POSIX","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",2,-1,1601543006480890062,-1,"MET",53022,"opens_segment",2,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.084300
-"MPIIO","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",2,-1,1601543006480890062,-1,"MET",53022,"opens_segment",1,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.084345
-"POSIX","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",0,-1,1601543006480890062,-1,"MET",53020,"opens_segment",1,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.084788
+"POSIX","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",2,-1,1601543006480890062,-1,"MET",53022,"opens_segment",2,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.084300
+"MPIIO","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",2,-1,1601543006480890062,-1,"MET",53022,"opens_segment",1,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.084345
+"POSIX","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",0,-1,1601543006480890062,-1,"MET",53020,"opens_segment",1,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.084788
 "POSIX","nid00052",-1,"N/A",0,-1,1601543006480890062,-1,"MOD",53020,"closes_segment",1,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.084905
-"POSIX","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",0,-1,1601543006480890062,-1,"MET",53020,"opens_segment",2,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.084974
-"MPIIO","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",0,-1,1601543006480890062,-1,"MET",53020,"opens_segment",1,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.085486
+"POSIX","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",0,-1,1601543006480890062,-1,"MET",53020,"opens_segment",2,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.084974
+"MPIIO","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",0,-1,1601543006480890062,-1,"MET",53020,"opens_segment",1,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.085486
 "POSIX","nid00052",0,"N/A",0,-1,1601543006480890062,16777215,"MOD",53020,"writes_segment",1,0,-1,0.500000,16777216,-1,-1,-1,"N/A",-1,1645209323.587543
 "MPIIO","nid00052",0,"N/A",0,-1,1601543006480890062,-1,"MOD",53020,"writes_segment",1,0,-1,0.500000,16777216,-1,-1,-1,"N/A",-1,1645209323.587651
 "POSIX","nid00052",-1,"N/A",0,-1,1601543006480890062,-1,"MOD",53020,"closes_segment",1,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.587721
@@ -317,30 +285,30 @@ streams\_csv\_store OUTPUT
 "MPIIO","nid00052",0,"N/A",2,-1,1601543006480890062,-1,"MOD",53022,"writes_segment",1,33554432,-1,0.500000,16777216,-1,-1,-1,"N/A",-1,1645209323.587750
 "POSIX","nid00052",-1,"N/A",2,-1,1601543006480890062,-1,"MOD",53022,"closes_segment",1,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.587802
 "MPIIO","nid00052",-1,"N/A",2,-1,1601543006480890062,-1,"MOD",53022,"closes_segment",1,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.587832
-"POSIX","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",2,-1,1601543006480890062,-1,"MET",53022,"opens_segment",3,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.590862
+"POSIX","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",2,-1,1601543006480890062,-1,"MET",53022,"opens_segment",3,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.590862
 "POSIX","nid00052",0,"N/A",3,-1,1601543006480890062,67108863,"MOD",53023,"writes_segment",1,50331648,-1,0.500000,16777216,-1,-1,-1,"N/A",-1,1645209323.587761
 "MPIIO","nid00052",0,"N/A",3,-1,1601543006480890062,-1,"MOD",53023,"writes_segment",1,50331648,-1,0.500000,16777216,-1,-1,-1,"N/A",-1,1645209323.587841
 "POSIX","nid00052",-1,"N/A",3,-1,1601543006480890062,-1,"MOD",53023,"closes_segment",1,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.587924
 "MPIIO","nid00052",-1,"N/A",3,-1,1601543006480890062,-1,"MOD",53023,"closes_segment",1,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.587979
-"POSIX","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",3,-1,1601543006480890062,-1,"MET",53023,"opens_segment",3,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.590402
+"POSIX","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",3,-1,1601543006480890062,-1,"MET",53023,"opens_segment",3,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.590402
 "POSIX","nid00052",-1,"N/A",3,-1,1601543006480890062,-1,"MOD",53023,"closes_segment",3,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.591587
-"POSIX","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",3,-1,1601543006480890062,-1,"MET",53023,"opens_segment",4,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.592057
-"MPIIO","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",3,-1,1601543006480890062,-1,"MET",53023,"opens_segment",2,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.592118
-"POSIX","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",0,-1,1601543006480890062,-1,"MET",53020,"opens_segment",3,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.591192
+"POSIX","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",3,-1,1601543006480890062,-1,"MET",53023,"opens_segment",4,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.592057
+"MPIIO","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",3,-1,1601543006480890062,-1,"MET",53023,"opens_segment",2,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.592118
+"POSIX","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",0,-1,1601543006480890062,-1,"MET",53020,"opens_segment",3,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.591192
 "POSIX","nid00052",-1,"N/A",0,-1,1601543006480890062,-1,"MOD",53020,"closes_segment",3,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.591593
-"POSIX","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",0,-1,1601543006480890062,-1,"MET",53020,"opens_segment",4,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.592696
-"MPIIO","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",0,-1,1601543006480890062,-1,"MET",53020,"opens_segment",2,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.592763
+"POSIX","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",0,-1,1601543006480890062,-1,"MET",53020,"opens_segment",4,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.592696
+"MPIIO","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",0,-1,1601543006480890062,-1,"MET",53020,"opens_segment",2,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.592763
 "POSIX","nid00052",-1,"N/A",2,-1,1601543006480890062,-1,"MOD",53022,"closes_segment",3,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.591591
-"POSIX","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",2,-1,1601543006480890062,-1,"MET",53022,"opens_segment",4,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.592359
-"MPIIO","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",2,-1,1601543006480890062,-1,"MET",53022,"opens_segment",2,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.592418
+"POSIX","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",2,-1,1601543006480890062,-1,"MET",53022,"opens_segment",4,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.592359
+"MPIIO","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",2,-1,1601543006480890062,-1,"MET",53022,"opens_segment",2,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.592418
 "POSIX","nid00052",0,"N/A",1,-1,1601543006480890062,33554431,"MOD",53021,"writes_segment",1,16777216,-1,0.500000,16777216,-1,-1,-1,"N/A",-1,1645209323.587891
 "MPIIO","nid00052",0,"N/A",1,-1,1601543006480890062,-1,"MOD",53021,"writes_segment",1,16777216,-1,0.500000,16777216,-1,-1,-1,"N/A",-1,1645209323.587954
 "POSIX","nid00052",-1,"N/A",1,-1,1601543006480890062,-1,"MOD",53021,"closes_segment",1,-1,-1,0.000000,-1,-1,-1,-1,"N/A",-1,1645209323.588614
 "MPIIO","nid00052",-1,"N/A",1,-1,1601543006480890062,-1,"MOD",53021,"closes_segment",1,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.588670
-"POSIX","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",1,-1,1601543006480890062,-1,"MET",53021,"opens_segment",3,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.591580
+"POSIX","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",1,-1,1601543006480890062,-1,"MET",53021,"opens_segment",3,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.591580
 "POSIX","nid00052",-1,"N/A",1,-1,1601543006480890062,-1,"MOD",53021,"closes_segment",3,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.592017
-"POSIX","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",1,-1,1601543006480890062,-1,"MET",53021,"opens_segment",4,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.592741
-"MPIIO","nid00052",-1,"/lscratch/spwalto/darshan-output/mpi-io-test.tmp.dat",1,-1,1601543006480890062,-1,"MET",53021,"opens_segment",2,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.592786
+"POSIX","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",1,-1,1601543006480890062,-1,"MET",53021,"opens_segment",4,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.592741
+"MPIIO","nid00052",-1,"/lscratch/<username>/darshan-output/mpi-io-test.tmp.dat",1,-1,1601543006480890062,-1,"MET",53021,"opens_segment",2,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.592786
 "POSIX","nid00052",1,"N/A",1,-1,1601543006480890062,33554431,"MOD",53021,"reads_segment",1,16777216,-1,0.000000,16777216,-1,-1,-1,"N/A",-1,1645209323.597744
 "MPIIO","nid00052",1,"N/A",1,-1,1601543006480890062,-1,"MOD",53021,"reads_segment",1,16777216,-1,0.000000,16777216,-1,-1,-1,"N/A",-1,1645209323.597785
 "POSIX","nid00052",-1,"N/A",1,-1,1601543006480890062,-1,"MOD",53021,"closes_segment",2,-1,-1,0.010000,-1,-1,-1,-1,"N/A",-1,1645209323.598093
@@ -382,7 +350,7 @@ streams\_csv\_store OUTPUT
 
 ```record_id:``` Darshan file record ID of the file the dataset belongs to.
 
-```max_byte:``` Highest offset byte read and written.
+```max_byte:``` Highest offset byte read and written (i.e. Darshan's "<\MODULE\>_MAX_BYTE_*" field).
 
 ```type:``` The type of json data being published. It is either set to MOD for gathering "module" data or MET for gathering static "meta" data (i.e. record id, rank ,etc.)
 
@@ -393,10 +361,10 @@ streams\_csv\_store OUTPUT
 ```cnt:``` The count of the operation ("op" field) performed.
 
 ```seg:``` Contains the following array metrics from the operation ("op" field):
-```off: Offset byte read and written.
+```off: Offset byte read and written. (i.e. Darshan's "Offset" DXT parameter)
 pt_sel: HDF5 number of different access selections.
-dur: Duration of each operation performed.
-len: Size of the slowest read and write operations.
+dur: Duration of each operation performed. (i.e. Darshan's "<MODULE>_F_*_TIME" parameter)
+len: Size of the current read and write operations 
 ndims: HDF5 number of dimensions in dataset's dataspace.
 reg_hslab: HDF5 number of regular hyperslabs.
 irreg_hslab: HDF5 number of irregular hyperslabs.
