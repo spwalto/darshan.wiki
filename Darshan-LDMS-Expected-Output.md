@@ -1,4 +1,4 @@
-# Check Results
+# Darshan-LDMS Output
 This page goes over the different ways to view and compare your Darshan-LDMS output and the expected output when running an application test.
 
 ## LDMS DAEMON
@@ -21,7 +21,7 @@ Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53021,"ran
 Fri Feb 18 11:35:23 2022: INFO  : stream_type: JSON, msg: "{ "job_id":53021,"rank":1,"ProducerName":"nid00052","file":"N/A","record_id":1601543006480890062,"module":"POSIX","type":"MOD","max_byte":-1,"switches":-1,"flushes":-1,"cnt":1,"op":"closes_segment","seg":[{"data_set":"N/A","pt_sel":-1,"irreg_hslab":-1,"reg_hslab":-1,"ndims":-1,"npoints":-1,"off":-1,"len":-1,"dur":0.00,"timestamp":1645209323.084230}]}", msg_len: 353, entity: 0x155544086030
 ...
 ```
-
+### streams_csv_store 
 * To view the data stored in the generated CSV file from the streams store plugin, kill the ldmsd daemon first by running: ```killall ldmsd```
 * Then ```cat``` the file in which the CSV file is located. Below is the stored DXT module data from LDMS's streams\_csv_\_store plugin for the mpi-io-test-dxt.sh test case.  
 ```
