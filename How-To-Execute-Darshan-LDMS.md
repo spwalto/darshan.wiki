@@ -138,3 +138,5 @@ cd <path-to-darshanConnector-code>
 source set-darshan-<machine-name>-env.sh
 ./darshan-test-run.sh
 ```
+## Check Results
+Please visit [[Darshan LDMS Expected Output]] to see the expected Darshan data published to an LDMS daemon.
