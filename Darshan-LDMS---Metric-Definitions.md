@@ -70,7 +70,7 @@ The environment variable ```export ENABLE_LDMS_EXTRA=``` in the set-darshan-<\ma
 
 * ```op:``` Type of operation being performed (i.e. read, open, close, write).
 
-* ```seg:``` Following array metrics contains the aggregated "op" length for the following ranges:
+* ```seg:``` Following array metrics contain the histogram of total sizes for read cand write operations.
 > ```0_100
 > 100_1K
 > 1K_10K
