@@ -15,7 +15,7 @@ Below is a list of the current metrics being collected and published to LDMS str
 
 ```record_id:``` Darshan file record ID of the file the dataset belongs to.
 
-```max_byte:``` Highest offset byte read and written (i.e. Darshan's "<\MODULE\>_MAX_BYTE_*" field).
+```max_byte:``` Highest offset byte read and written (i.e. Darshan's "<MODULE\>\_MAX_BYTE_*" parameter).
 
 ```type:``` The type of json data being published. It is either set to MOD for gathering "module" data or MET for gathering static "meta" data (i.e. record id, rank ,etc.)
 
@@ -28,16 +28,16 @@ Below is a list of the current metrics being collected and published to LDMS str
 ```seg:``` Contains the following array metrics from the operation ("op" field):
 ```off: Offset byte read and written. (i.e. Darshan's "Offset" DXT parameter)
 pt_sel: HDF5 number of different access selections.
-dur: Duration of each operation performed. (i.e. Darshan's "<MODULE>_F_*_TIME" parameter)
+dur: Duration of each operation performed for the given rank. (i.e. a rank takes "X" time to perform a r/w/o/c operation.)
 len: Size of the current read and write operations 
 ndims: HDF5 number of dimensions in dataset's dataspace.
 reg_hslab: HDF5 number of regular hyperslabs.
 irreg_hslab: HDF5 number of irregular hyperslabs.
 data_set: HDF5 dataset name. 
 npoints: HDF5 number of points in dataset's dataspace.
-timestamp: The end time of the operation in epoch time.
+timestamp: End time of given operation (i.e. "op" field) for the given rank (i.e. "rank" field). In epoch time.
 ```
-For all metric fields that don't apply to the module, a value of ```-1``` is given.
+For all metric fields that don't apply to a module, a value of ```-1``` is given.
 
 ## Extra Parameters
 The environment variable ```export ENABLE_LDMS_EXTRA=``` in the set-darshan-<\machine-name\>.sh file is not part of the SOS store and has not been completely tested yet so please avoid enabling this variable. 
