@@ -26,10 +26,10 @@ Below is a list of the current metrics being collected and published to LDMS str
 ```cnt:``` The count of the operation ("op" field) performed.
 
 ```seg:``` Contains the following array metrics from the operation ("op" field):
-```off: Offset byte read and written. (i.e. Darshan's "Offset" DXT parameter)
+```off: Cumulative total bytes read and cumulative total bytes written, respectively, for each module per rank. (i.e. Darshan's "offset" DXT parameter)
 pt_sel: HDF5 number of different access selections.
 dur: Duration of each operation performed for the given rank. (i.e. a rank takes "X" time to perform a r/w/o/c operation.)
-len: Size of the current read and write operations 
+len: Number of bytes read/written for the given operation per rank. 
 ndims: HDF5 number of dimensions in dataset's dataspace.
 reg_hslab: HDF5 number of regular hyperslabs.
 irreg_hslab: HDF5 number of irregular hyperslabs.
