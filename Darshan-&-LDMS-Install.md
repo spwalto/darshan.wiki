@@ -164,8 +164,17 @@ vi cray-module-nersc/runjob.sh
 # submit job and wait for it to return
 sbatch --wait -N 1 -t 10 -p <name-of-partition> $NODE_CONSTRAINTS --output $DARSHAN_TMP/$$-tmp.out --error $DARSHAN_TMP/$$-tmp.err $DARSHAN_TESTDIR/$DARSHAN_PLATFORM/slurm-submit.sl "$@"
 ```
+*   To set the Job_ID to the correct slurm job, you will need to set the ```PBS_JOBID``` environment variable before submitting the job. This can be done by editing the $DARSHAN_TESTDIR/$DARSHAN_PLATFORM/slurm-submit.sl as follows:
+```
+#!/bin/bash -l
+#include the follwoing line before the srun command
+export PBS_JOBID=$SLURM_JOB_ID 
 
-*   Next, if you want to run all tests then run the following commands with in the directory: /darshan/darshan-test/regression:
+srun -n $DARSHAN_DEFAULT_NPROCS $@
+```
+**NOTE**: If this variable is not set then Darshan will fall back to using the PID of the rank # process. 
+
+* Next, if you want to run all tests then run the following commands with in the directory: /darshan/darshan-test/regression:
 
 ```
 cd <darshan-prefix>/darshan-test/regression/
@@ -193,6 +202,7 @@ echo Done.
 done
 ```
 * A script called "darshan-test-run.sh" found in /projects/ovis/darshanConnector/ contains the commands to run a Darshan example test. You will just need to execute the script with ```./darshan-test-run.sh```
+
 
 Setting Up ldmsd\_streams
 -------------------------
