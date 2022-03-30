@@ -8,7 +8,7 @@ This page contains the current installation process used to install Darshan with
 
 The following github repos for this installation process are being used: [OVIS-LDMS Github Repo (OVIS-4 branch)](https://github.com/ovis-hpc/ovis.git) and [Darshan Repo (main branch)](https://github.com/darshan-hpc/darshan.git)
 
-The current code changes made to the Darshan Code (and it's makefiles) can be found under the [darshan_343ca93 branch](https://github.com/Snell1224/darshan/tree/darshan_343ca93) where **343ca93** is the commit_id of the Darshan repo when these changes were implemented.
+The current code changes made to the Darshan Code (and it's makefiles) can be found under the [darshan_ldms_Connector branch](https://github.com/Snell1224/darshan/tree/darshan_ldms_Connector) where the branch is continuously updated by merging recent Darshan changes to this branch.
 
 **The Darshan-LDMS implemented code is using and has been tested with the most recent version of OVIS.**
 
@@ -200,8 +200,8 @@ Setting Up ldmsd\_streams
 If you wish to build and install darshan with ldmsd\_streams and test the ldmsd\_streams log file output of the DXT module data then please follow the instructions below:
 
 *   Clone the current OVIS-4 library: [OVIS-LDMS Github Repo (OVIS-4 branch)](https://github.com/ovis-hpc/ovis.git)
-*   Clone forked Darshan code containing current LDMS implementation [darshan__343ca93](https://github.com/Snell1224/darshan/tree/darshan__343ca93).
-*   Checkout to the correct branch →  LDMSD: **_git checkout OVIS-4_** Darshan: **_git checkout darshan__343ca93_** 
+*   Clone forked Darshan code containing current LDMS implementation [darshan_ldms_Connector](https://github.com/Snell1224/darshan/tree/darshan_ldms_connector).
+*   Checkout to the correct branch →  LDMSD: **_git checkout OVIS-4_** Darshan: **_git checkout darshan_ldms_Connector** 
 *   Install ldmsd and darshan by following the instructions above.
 *   cd to the ldms install path and create the following .conf file **"hello\_stream\_store.conf"**:
 
