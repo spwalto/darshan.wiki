@@ -23,7 +23,7 @@ Below is a list of the current metrics being collected and published to LDMS str
 
 ```op:``` Type of operation being performed (i.e. read, open, close, write).
 
-```cnt:``` The count of the operation ("op" field) performed.
+```cnt:```  The count of the operations ("op" field) performed per module per rank. Resets to 0 after each "close" operation.
 
 ```seg:``` Contains the following array metrics from the operation ("op" field):
 ```off: Cumulative total bytes read and cumulative total bytes written, respectively, for each module per rank. (i.e. Darshan's "offset" DXT parameter)
