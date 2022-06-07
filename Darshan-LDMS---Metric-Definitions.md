@@ -3,6 +3,10 @@ Below is a list of the current metrics being collected and published to LDMS str
 
 ```module:``` Name of the Darshan module data being collected.
 
+```uid:``` User ID of the job run.
+
+```exe:``` Full path to the application executable. Only set to the full path when the "type" metric is set to "MET". Otherwise it is set to N/A.
+
 ```ProducerName:``` Name of the compute node the application is running on.
 
 ```switches:``` Number of times access alternated between read and write.
