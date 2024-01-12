@@ -46,7 +46,7 @@ timestamp: End time of given operation (i.e. "op" field) for the given rank (i.e
 ```
 For all metric fields that don't apply to a module, a value of ```-1``` is given.
 
-All data fields which that not change throughout the entire application run (i.e. static), unless the darshanConnector is reconnected/restarted, are listed below:
+All data fields which that not change throughout the entire application run (i.e. constant), unless the darshanConnector is reconnected/restarted, are listed below:
 
 ```
 job_id
