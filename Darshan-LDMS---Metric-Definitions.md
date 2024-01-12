@@ -1,6 +1,8 @@
 # Metric Definitions
 Below is a list of the current metrics being collected and published to LDMS streams. This is likely to change depending on the end users wants or needs.
 
+```schema:``` Schema name of the data collected by the darshanConnector. This is an LDMS related metric and is only used for storing the data to the correct location in DSOS.
+
 ```module:``` Name of the Darshan module data being collected.
 
 ```uid:``` User ID of the job run.
@@ -30,21 +32,37 @@ Below is a list of the current metrics being collected and published to LDMS str
 ```cnt:```  The count of the operations ("op" field) performed per module per rank. Resets to 0 after each "close" operation.
 
 ```seg:``` Contains the following array metrics from the operation ("op" field):
-```off: Cumulative total bytes read and cumulative total bytes written, respectively, for each module per rank. (i.e. Darshan's "offset" DXT parameter)
-pt_sel: HDF5 number of different access selections.
-dur: Duration of each operation performed for the given rank. (i.e. a rank takes "X" time to perform a r/w/o/c operation.)
-len: Number of bytes read/written for the given operation per rank. 
-ndims: HDF5 number of dimensions in dataset's dataspace.
+```pt_sel: HDF5 number of different access selections.
 reg_hslab: HDF5 number of regular hyperslabs.
 irreg_hslab: HDF5 number of irregular hyperslabs.
-data_set: HDF5 dataset name. 
+ndims: HDF5 number of dimensions in dataset's dataspace.
 npoints: HDF5 number of points in dataset's dataspace.
+off: Cumulative total bytes read and cumulative total bytes written, respectively, for each module per rank. (i.e. Darshan's "offset" DXT parameter)
+len: Number of bytes read/written for the given operation per rank.
+start: Start time (seconds) of each I/O operation performed for the given rank
+dur: Duration of each operation performed for the given rank. (i.e. a rank takes "X" time to perform a r/w/o/c operation.)
+total: Cumulative time since the application run after the I/O operation (i.e. start of application + dur)
 timestamp: End time of given operation (i.e. "op" field) for the given rank (i.e. "rank" field). In epoch time.
 ```
 For all metric fields that don't apply to a module, a value of ```-1``` is given.
 
+All meta data fields which do not change throughout the entire application run, unless the darshanConnector is reconnected/restarted, are listed below:
+
+```
+job_id
+schema
+exe
+uid
+file
+ProducerName
+```
+
+
+***
+# **SECTION BELOW IS OUTDATED AS OF 1/12/2024 - DO NOT REFER TO THIS!!!**
 ## Extra Parameters
-The environment variable ```export ENABLE_LDMS_EXTRA=``` in the set-darshan-<\machine-name\>.sh file is not part of the SOS store and has not been completely tested yet so please avoid enabling this variable. 
+The environment variable ```export ENABLE_LDMS_EXTRA=``` in the set-darshan-<\machine-name\>.sh file is not part of the SOS store and has not been completely tested yet
+ so please avoid enabling this variable. 
 * This functionality will not be included in the final darshanConnector code pull request. It may only be added later on if there is demand for these metrics. Also, more "extra" parameters might be added.
 
 ### **For Documentation Purposes Only** 
